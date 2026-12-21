@@ -1,0 +1,396 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"><title>Find your AI literacy route</title><style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#17252B;font:1.04rem/1.55 system-ui,sans-serif}main{max-width:780px;margin:auto;padding:32px 18px 64px}header{border-top:5px solid #27717A;padding-top:14px}small{color:#1D5662}h1,h2{font-family:inherit;color:#123B50;line-height:1.16}h1{font-size:clamp(1.85rem,5vw,3rem);margin:14px 0}article{background:#fff;border:1px solid #D9E0E3;border-radius:12px;padding:clamp(16px,4vw,32px);margin:18px 0}fieldset{border:0;padding:0;margin:0}legend{margin-bottom:14px}label{display:block;padding:10px;border:1px solid #27717A;border-radius:7px;margin:7px 0;cursor:pointer}label:has(:checked){background:#fff;border-color:#1D5662;box-shadow:inset 4px 0 #1D5662,inset 0 0 0 1px #1D5662}input{accent-color:#27717A}button,select{font:inherit;padding:9px 14px;border-radius:6px;margin:5px 4px 5px 0;max-width:100%}button{color:white;background:#123B50;border:0;cursor:pointer}button:disabled{opacity:.5}button:focus-visible,select:focus-visible,label:focus-within{outline:3px solid #C68A48;outline-offset:2px}.note{background:#fff;border:1px solid #D9E0E3;border-left:5px solid #368573;padding:14px;border-radius:7px}strong{color:#123B50}.record{border-top:1px solid #D9E0E3;padding:10px 0}.record h3,.record p{margin:4px 0}.record h3{font-size:1rem}.record summary{cursor:pointer;color:#123B50}
+header.compact{padding-top:8px;border-top-width:3px}
+header.compact small,header.compact p{display:none}
+header.compact h1{font-size:1.38rem;margin:4px 0}
+article{overflow-wrap:anywhere}
+fieldset{min-inline-size:0}
+legend{max-width:100%;padding:0}
+input{width:1.05rem;height:1.05rem;vertical-align:middle;margin:0 5px 3px 0}
+progress{display:block;appearance:none;border:0;width:100%;height:6px;margin:8px 0 16px;border-radius:6px;overflow:hidden;background:#DCE8EA;accent-color:#27717A}
+progress::-webkit-progress-bar{background:#DCE8EA}
+progress::-webkit-progress-value{background:#27717A}
+progress::-moz-progress-bar{background:#27717A}
+#status{margin:10px 0 0;color:#123B50;overflow-wrap:anywhere}
+#status:empty{margin:0}
+#status.counter{position:sticky;top:0;z-index:2;background:#1D5662;color:white;text-align:center;font-weight:600;padding:8px;border-radius:7px;box-shadow:0 2px 4px #17252B24}
+html:has(.counter){scroll-padding-top:5rem}
+select{display:block;width:100%;margin:7px 0 0;background:white;color:#17252B;border:1px solid #27717A}
+.record summary{padding:9px 0;min-height:44px}
+h3{color:#1D5662}
+button{font-weight:600;min-height:44px}
+#check{background:#27717A}
+#next{background:#123B50}
+button.secondary{color:#1D5662;background:white;border:1px solid #27717A}
+button:not(:disabled):hover{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:540px){
+ main{padding:14px 9px 36px}
+ header{padding:9px 4px 0}
+ article{padding:14px 11px;margin:10px 0}
+ article h2{margin:12px 0;font-size:1.4rem}
+ label{padding:10px 9px}
+ .note{padding:11px}
+ button{width:100%;margin:6px 0;min-height:46px}
+ select{padding:9px 5px;min-height:46px}
+ #status.counter{font-size:.96rem}
+}
+em{font-style:italic}.replacements legend{margin-bottom:4px}.replacements label{display:flex;align-items:baseline;gap:5px}.replacements input{flex-shrink:0}.replacements em{min-width:0}
+</style><main><header><h1>Find your AI literacy route</h1><p>Try 15 scenarios, then choose six electives. You’ll also complete three required modules, <em>Understanding AI literacy</em>, <em>Applied ethics for AI users</em> and <em>Capstone</em>. This private, ungraded check runs in this tab. Refreshing clears your answers.</p></header><p role="status" aria-atomic="true" id="status"></p><section id="panel"></section><script>
+const items=[
+ {
+  "number": 2,
+  "topic": "AI conceptual foundations",
+  "title": "Did the update improve the predictions?",
+  "key": 1,
+  "stem": "A library’s AI tool suggests Architecture for a book about balcony gardening. A cataloguer changes the heading to Gardening. The vendor will update the model next month. How could the library check whether the update improves suggestions for other books about gardening in small spaces?",
+  "choices": [
+   "After the update, open the catalogue from another account and check which heading appears for the original book.",
+   "Before and after the update, compare suggestions for the same new books with a cataloguer’s independently chosen headings.",
+   "After the update, submit the original book again and check whether the tool now suggests Gardening.",
+   "I’m not sure."
+  ],
+  "feedback": [
+   "This checks whether people can see the saved correction. <em>AI conceptual foundations</em> distinguishes a change in the catalogue from a change in what the model predicts for new books.",
+   "Comparing the same books before and after the update gives you evidence about performance on those books. You can make that comparison without seeing the training data. Whether the original correction was used in training is a separate question.",
+   "This checks what happens with the original book. The tool might reuse its saved heading. <em>AI conceptual foundations</em> gives you practice testing predictions on fresh examples after a model update.",
+   "Start with the headings you can observe. A saved correction changes one catalogue record. In <em>AI conceptual foundations</em>, you’ll try a before-and-after test to see whether retraining changes how a model handles new examples."
+  ]
+ },
+ {
+  "number": 3,
+  "topic": "Understanding language models",
+  "title": "Why did the answer change?",
+  "key": 1,
+  "stem": "You upload a washing machine manual and ask an AI assistant if you can use the quick cycle for wool. It says yes. Its source panel shows only the quick cycle’s temperature settings. You paste a passage that says to use the wool cycle for woollens. Now it recommends the wool cycle. What best explains the change?",
+  "choices": [
+   "The assistant had a second chance to reason through the same information about the wash temperature.",
+   "The passage you pasted gave the model new context to draw on when generating its reply.",
+   "The first reply shows the model weighed both passages and gave more weight to the temperature settings.",
+   "I’m not sure."
+  ],
+  "feedback": [
+   "A second reply can differ even when you repeat a question. Here you also supplied a specific instruction about wool. This elective explores how the text available to a language model shapes what it generates.",
+   "You changed the information available for the next reply. A tool may pass along only part of an uploaded manual. The model can use the passage you paste without any change to its training.",
+   "Uploading the manual tells you what the tool could search. The source panel gives you a clue about which passage reached the model. This elective helps you distinguish those two steps before inferring that the model weighed conflicting instructions.",
+   "Compare the text shown in the source panel with the sentence you pasted. Which one mentions wool? This elective explores how a tool selects passages and how a language model uses them to generate a reply."
+  ]
+ },
+ {
+  "number": 4,
+  "topic": "AI capabilities, tools and agents",
+  "title": "What can the tool tell you about a figure?",
+  "key": 2,
+  "stem": "An AI assistant accurately describes a graph in a journal club demo. Can it also judge whether the graph supports the authors’ conclusion? You have several papers and can give it each graph, the methods and the conclusion. How should you check both skills?",
+  "choices": [
+   "Choose papers from different disciplines and check how accurately the assistant describes the trends in each graph.",
+   "Ask the assistant to draw its own conclusions and check how closely they match the authors’ conclusions.",
+   "Check each description for accuracy, then separately assess the assistant’s reasoning about whether the graph supports the conclusion.",
+   "I’m not sure."
+  ],
+  "feedback": [
+   "Testing figures from several disciplines helps you see whether the tool describes trends accurately across fields. You’d also need evidence that it can judge what those trends support. This elective looks at why AI performance can vary across closely related tasks.",
+   "Agreement tells you whether the assistant reaches the same conclusion as the authors. The group still needs to judge whether the figure and methods support that conclusion. In this elective, you’ll practise asking what a test actually measures.",
+   "Checking each task separately lets you see whether the tool can both describe the figure and judge what the evidence supports. The methods help you make that second judgement. This kind of comparison can reveal the uneven performance explored in the elective.",
+   "Start with one paper. First ask what the figure shows. Then use the methods to ask how far the evidence supports the authors’ conclusion. In this elective, you’ll learn how to check an AI tool’s performance on each kind of task."
+  ]
+ },
+ {
+  "number": 5,
+  "topic": "AI and the environment: Impacts, evidence, and choices",
+  "title": "Did switching models save electricity?",
+  "key": 0,
+  "stem": "A writing group switches to an AI model that uses half as much electricity per draft in a comparable test. The group now generates three times as many drafts for the same number of abstracts. What can it say about the environmental impact of the switch?",
+  "choices": [
+   "At those rates, the group used more electricity overall. The wider environmental impact remains unclear.",
+   "The group saved electricity because the old model would have used twice as much for that many drafts.",
+   "The group’s greenhouse gas emissions rose in the same proportion as its total electricity use.",
+   "I’m not sure."
+  ],
+  "feedback": [
+   "At the measured rates, half the electricity per draft multiplied by three times as many drafts gives one and a half times the original total. That estimate covers the electricity used to generate drafts. Wider impacts, including water use and hardware manufacturing, would need their own evidence.",
+   "Your comparison shows that the new model uses less electricity for the same number of drafts. The group actually generated fewer drafts with the old model. In this elective, you’ll practise choosing a baseline that matches the claim you want to make.",
+   "The figures support an estimate of electricity use. Converting that estimate to greenhouse gas emissions also requires knowing how much was emitted to supply the electricity used by each model. This elective explores why the electricity source matters.",
+   "Start with two figures: electricity per draft and the number of drafts. Multiply them for each workflow to estimate the total. In this elective, you’ll practise checking what a figure counts and what evidence you’d need to make a broader environmental claim."
+  ]
+ },
+ {
+  "number": 6,
+  "topic": "AI and society: Data, bias, and fairness",
+  "title": "Who gets research support?",
+  "key": 1,
+  "stem": "A research centre uses AI to allocate consultations. It promises eligible applicants a similar chance of an offer across programs. Two programs have the same offer rate overall. Staff check eligibility and find that 4 of 8 eligible applicants received offers in one program and 3 of 4 in the other. What should the centre report?",
+  "choices": [
+   "The centre met its promise because the same percentage of all applicants received offers in each program.",
+   "The equal overall rates hide a gap among eligible applicants. Their offer rates were 50% and 75%.",
+   "Eligible applicants did better in the first program because four received offers there, compared with three in the second.",
+   "I’m not sure."
+  ],
+  "feedback": [
+   "The overall rates tell you how often applicants received offers across each program. To assess the centre’s promise, look specifically at applicants who qualified. In this elective, you’ll see how those two fairness measures can give different answers.",
+   "You compared offer rates among eligible applicants, the group covered by the centre’s promise. The gap in these applications gives the centre a reason to investigate how offers were made, including how the rankings were produced and how staff used them.",
+   "Four and three tell you how many eligible applicants received offers. The first program also had twice as many eligible applicants. Divide the offers by the number eligible in each program to compare how often eligible applicants received an offer. This elective helps you decide which comparisons reveal unequal access.",
+   "Start with the wording of the promise. It concerns applicants who qualify. In each program, ask how many eligible applicants got an offer out of everyone who qualified. This elective gives you practice choosing a fairness measure that fits the decision."
+  ]
+ },
+ {
+  "number": 7,
+  "topic": "AI and cultural diversity: Representation, expression, and community agency",
+  "title": "What changes when AI makes a request more polite?",
+  "key": 2,
+  "stem": "Students try a multilingual AI writing tool. It changes “We’re asking the program to set a deadline for feedback” to “I’d appreciate any feedback when you have time.” Some welcome the softer tone. Others say it turns a group request into a personal favour. How should the writing centre decide whether to make this style the default?",
+  "choices": [
+   "Ask multilingual writing tutors to compare both versions for clarity and tone, and adopt the version they judge most suitable.",
+   "Ask students to vote for the version they find most respectful, and use the majority choice as the default.",
+   "Have students try both versions for their own purposes, choose their wording and help decide on the default.",
+   "I’m not sure."
+  ],
+  "feedback": [
+   "Writing tutors can explain how the versions differ in clarity and tone. The students also need a say in whether the wording serves their purpose. This elective explores whose judgement shapes what an AI writing tool treats as appropriate.",
+   "A vote shows which version more students prefer in this example. Trying the options with students who have different goals can reveal what a single default would make harder for some of them to express. This elective examines differences within a community and how those differences can inform design.",
+   "This lets students assess whether a revision serves their own purpose and gives them a role in setting the default. It also makes room for different preferences among writers who use the same tool.",
+   "Compare who is speaking and what they’re asking for in each version. One makes a group request for a deadline. The other asks for individual feedback whenever it’s convenient. This elective explores how AI revisions can shift meaning and who gets to decide whether the shift is welcome."
+  ]
+ },
+ {
+  "number": 8,
+  "topic": "AI, Indigenous knowledge, and data sovereignty",
+  "title": "Who controls the next use of a speech tool?",
+  "key": 2,
+  "stem": "A Nation commissions a speech tool for community classes. Contributors agree to that use. Under this fictional agreement, the Nation’s language council must approve adaptations and can pause use during a review. The university will maintain the tool. All three proposals keep recordings on the Nation’s server. Which proposal lets the council exercise both powers after handover?",
+  "choices": [
+   "The university keeps a working copy of the model. The council controls access to recordings and approves requests for more training material.",
+   "The council receives advance notice of adaptations and can object. The university’s research board settles objections and authorizes releases.",
+   "The university maintains the tool on a system the Nation controls. The council approves adaptations and can disable access during reviews.",
+   "I’m not sure."
+  ],
+  "feedback": [
+   "The council controls the recordings and can decide whether to supply more training material. The university still holds a working copy of the trained model. Ask what gives the council authority over adaptations and the ability to pause use of that copy. In this elective, you’ll trace those powers beyond the original recordings.",
+   "Advance notice and a chance to object give the council a voice. The university’s research board still makes the release decision. Under this agreement, the council needs authority to approve an adaptation and suspend access. This elective explores how to tell who has the final say.",
+   "This arrangement gives the council both powers in the agreement: it can authorize an adaptation and suspend access while concerns are reviewed. In practice, maintenance funding can support the people who carry out the council’s decisions.",
+   "Start by tracing two decisions: who can approve a new use, and who can pause access while concerns are reviewed? All three proposals store the recordings in the same place. In this elective, you’ll practise checking whether an arrangement lets the relevant Indigenous authority exercise its agreed powers."
+  ]
+ },
+ {
+  "number": 9,
+  "topic": "AI and work: Changing practices, expertise and power",
+  "title": "Who will learn to review the summaries?",
+  "key": 0,
+  "stem": "New research assistants used to draft summaries and discuss them with experienced colleagues. In a pilot, AI drafts the summaries and experienced staff check them. The team covers more sources and the summaries still meet its standards. Next term, new assistants will review summaries independently. How should the team compare the two approaches to training?",
+  "choices": [
+   "Compare how assistants from each group independently review summaries of unfamiliar sources, spot errors and justify their corrections.",
+   "Compare the number of summaries the team completes and the proportion experienced staff approve on first review.",
+   "Compare how much time assistants spend reading source material and discussing revisions with experienced staff in each workflow.",
+   "I’m not sure."
+  ],
+  "feedback": [
+   "An independent review of unfamiliar sources shows which errors assistants can spot and how they justify corrections using the evidence. Comparing assistants from both workflows helps the team assess whether its new division of work prepares people for the reviewer role.",
+   "These measures tell you about the team’s current output and the quality experienced staff see on first review. To find out whether newer assistants are ready to take over, you’d need evidence of how they review summaries independently. This elective examines how productivity and the development of expertise can diverge.",
+   "Time spent reading sources and discussing revisions can show what opportunities each workflow gives assistants to practise. The next step is to see what judgement they can exercise independently. This elective looks at how entry-level tasks and feedback help people develop expertise.",
+   "Start with the job assistants will be expected to do next term. They’ll need to spot errors and explain corrections against the source. In this elective, you’ll examine how handing work to AI can change the opportunities people have to build that judgement."
+  ]
+ },
+ {
+  "number": 11,
+  "topic": "Practical AI skills",
+  "title": "What can you cut without changing the claim?",
+  "key": 1,
+  "stem": "You’re preparing a 250-word abstract for a graduate research showcase. Your draft is over the limit. An AI assistant shortens it, but changes “Our findings suggest one possible explanation” to “Our findings demonstrate the cause.” You still want help shortening the abstract. What would you do next?",
+  "choices": [
+   "Ask for a new draft under 250 words with instructions to preserve all qualifications, then check the word count and readability.",
+   "Mark the claims and qualifications you need to keep. Request cuts elsewhere and check each proposed edit against your draft.",
+   "Ask the assistant to compare the shortened version with your draft and flag changes in meaning, then review the passages it flags.",
+   "I’m not sure."
+  ],
+  "feedback": [
+   "The instructions address the problem you spotted, and checking length and readability helps you meet the submission requirements. You also need to check whether the new draft still makes claims your evidence supports. In this elective, you’ll practise choosing checks that match the risks of a task.",
+   "You decide which claims and qualifications the evidence supports, then delegate a narrower task: suggesting cuts elsewhere. Comparing the proposed edits with your draft helps you preserve the meaning while meeting the word limit.",
+   "An AI comparison can help you find changes in meaning. Reviewing only the passages it flags leaves the rest dependent on what the assistant notices. In this elective, you’ll practise deciding which parts of an AI output need your own review.",
+   "Start with the change from “suggest” to “demonstrate.” The second wording makes a stronger claim. In this elective, you’ll practise deciding which judgements to keep, what to ask the assistant to do, and how to check the result."
+  ]
+ },
+ {
+  "number": 12,
+  "topic": "AI and creative practice",
+  "title": "When should AI enter the design process?",
+  "key": 2,
+  "stem": "Your community is planning an exhibition about a changing neighbourhood. Contributors ask AI for ideas before sketching displays about different residents’ stories. Visitors enjoy each display, yet nearly all use the same “then and now” split image. How could you explore whether the timing of AI suggestions affects the variety of ideas while keeping each story clear?",
+  "choices": [
+   "Keep AI first. Ask visitors to rate each display for clarity and originality, then average the ratings across the exhibition.",
+   "Keep AI first. Ask for more ideas per story, then have visitors count the different visual styles in the exhibition.",
+   "Compare groups that sketch first or consult AI first. Ask visitors about each story’s clarity and the variety within each group.",
+   "I’m not sure."
+  ],
+  "feedback": [
+   "Individual ratings tell you how each display works on its own. Several appealing displays can still repeat one idea. This elective explores how to judge creative work both individually and across a collection.",
+   "More suggestions might offer more styles. A collage and a drawing could still use the same “then and now” idea. This elective lets you explore how an early suggestion can shape the ideas you consider next.",
+   "Changing when contributors see AI suggestions lets you explore whether sketching first helps them develop different ideas. Asking about each story as well as the collection helps you see whether variety comes at a cost to clarity.",
+   "Imagine sketching one resident’s story before seeing anyone else’s design. What might you try? This elective explores when AI suggestions can expand your options and when an early example can narrow them."
+  ]
+ },
+ {
+  "number": 13,
+  "topic": "AI, cognition and learning: What we know so far",
+  "title": "Which hint leaves the important judgement to you?",
+  "key": 0,
+  "stem": "Next week you’ll lead a seminar and explain, without AI, which assumption the author of an unfamiliar reading relies on most. While practising with another reading, you identify two assumptions but can’t decide which matters more. Which hint would help you practise that judgement?",
+  "choices": [
+   "“Ask what happens to the conclusion if each assumption fails. Let me choose which matters more, then challenge my reasoning with a counterexample.”",
+   "“Rank my two assumptions and explain your ranking. Then hide the explanation and ask me to reconstruct it in my own words.”",
+   "“Choose the more consequential assumption without explaining why. I’ll build the strongest case I can for your choice, and you can critique my argument.”",
+   "I’m not sure."
+  ],
+  "feedback": [
+   "The tutor gives you a way to compare the assumptions. You still predict the consequences, make the choice, and decide whether it survives a challenge. Try a fresh reading with the chat closed to see whether you can make and explain the same kind of judgement on your own.",
+   "Reconstructing an explanation from memory is demanding and can be useful. Here, the tutor has already made the ranking you want to learn to make. This elective helps you choose between asking for a worked example and asking for a hint that keeps the decision open.",
+   "Building a case gives you practice defending a position. Because the tutor chose the position, you could produce an excellent defence without ever weighing it against the alternative. This elective helps you spot that shift in an AI exchange and redesign the request around your learning goal.",
+   "This elective gives you a practical way to choose a hint: name the judgement you’ll need to make alone, identify the step where you’re stuck, and ask for help that lets you take the next step yourself."
+  ]
+ },
+ {
+  "number": 14,
+  "topic": "AI across the research lifecycle",
+  "title": "Which papers disappeared?",
+  "key": 1,
+  "stem": "Your group is reviewing research on work placements. An AI tool screened the abstracts. Two readers checked every paper it kept. Older studies often use terms like “practicum” or “field placement.” You have one day to check whether the tool missed relevant older studies. What should you do?",
+  "choices": [
+   "Ask a third reader to check the included papers independently and resolve disagreements about which studies qualify.",
+   "Check a sample of excluded papers across years and terms. Look for patterns in what the tool missed.",
+   "Run the excluded abstracts through a second model and concentrate human review on records where the models disagree.",
+   "I’m not sure."
+  ],
+  "feedback": [
+   "A third reader could help resolve whether papers already included belong in the review. To find relevant older papers that may have been missed, check the set-aside papers. This elective shows how a screening decision can shape the evidence available at later stages.",
+   "Checking papers the tool set aside lets you see whether it missed relevant work and whether those misses cluster around particular years or terms. Keep the original decisions so you can explain what the tool did and what your group changed. A sample can reveal a problem, though the rest of the set still needs scrutiny if you find one.",
+   "A second model may flag some missed papers. Checking only where the models disagree leaves out papers both might have missed because of the same terminology. This elective gives you practice designing an independent check against the original sources.",
+   "Start with the papers the tool set aside. Check some from different years against your review criteria, including papers that use terms like “practicum.” This elective explores how to find and document omissions before they shape a research conclusion."
+  ]
+ },
+ {
+  "number": 15,
+  "topic": "Identifying and evaluating AI risks",
+  "title": "How often might captions mislead people?",
+  "key": 0,
+  "stem": "At a public talk, live AI captions dropped the word “not”. Several audience members understood the opposite of what the speaker meant. In a separate test, captions reversed the meaning of 6 of 20 sentences chosen because they were hard to hear. What can organizers conclude about the risk at future talks?",
+  "choices": [
+   "Misunderstandings can happen. To estimate how often, study typical talks and check how people using captions understand the speakers.",
+   "Expect about six reversals per twenty sentences at future talks and adjust for how many people use captions.",
+   "Estimate the risk from the number of complaints per attendee at past talks, since complaints reflect actual events.",
+   "I’m not sure."
+  ],
+  "feedback": [
+   "The incident shows how a caption error can change someone’s understanding. The test shows what can go wrong under difficult conditions. To estimate how often people are misled, you’d need typical examples and evidence about what audiences understood.",
+   "The test tells you how the captions handled deliberately difficult sentences. How often do those conditions arise at an ordinary talk? This elective helps you decide when a test result can support a prediction about everyday use.",
+   "Complaints document problems people noticed and reported. Someone who trusted a reversed caption might never know to complain. This elective explores whose experiences a risk estimate captures and whose it misses.",
+   "Start with the missing “not”. What happened to the meaning, and how did people understand it? This elective helps you separate evidence that harm can occur from evidence about how often it occurs."
+  ]
+ },
+ {
+  "number": 16,
+  "topic": "AI risk mitigation, responsible use, and legitimate refusal",
+  "title": "Two queues, one deadline",
+  "key": 2,
+  "stem": "A college plans to use AI to sort requests for exam accommodations. Students can opt for human review without AI. Both routes use the same staff and criteria, but human review usually takes ten days. The deadline is in seven days. What would make the choice meaningful?",
+  "choices": [
+   "Put estimated waits beside both options and ask students to confirm their choice before entering either queue.",
+   "Have an accessibility officer audit both queues after exams and authorize priority processing for students affected by delays next term.",
+   "Reserve staff time for timely human review and empower the accessibility officer to intervene before the deadline.",
+   "I’m not sure."
+  ],
+  "feedback": [
+   "Showing the wait times helps students make an informed choice. With a ten-day wait and seven days left, students who choose human review could still miss the deadline. This elective asks what makes an alternative usable in practice.",
+   "An audit after exams can help staff understand delays and improve the process next term. Students waiting now need a decision while accommodations can still be arranged. In this elective, you’ll examine when a safeguard needs to take effect to prevent harm.",
+   "Reserved staff time makes it possible to choose human review and still get a decision before the deadline. An officer with authority can act when a delay threatens that option. During the pilot, track actual waits and whether students receive decisions in time to arrange their accommodations.",
+   "Compare the wait with the deadline. If human review usually takes ten days and there are seven days left, ask what would let a student choose that route and still receive a decision in time. This elective helps you assess whether safeguards work under the conditions people actually face."
+  ]
+ },
+ {
+  "number": 17,
+  "topic": "AI governance, law, and policy",
+  "title": "Who can change the decision?",
+  "key": 1,
+  "stem": "A fellowship board rejects an application after an AI transcript check flags a missing research methods course. The applicant believes a course on their transcript meets the requirement. Board rules allow ten working days to challenge a factual error. Which arrangement lets the applicant exercise that right?",
+  "choices": [
+   "The vendor publishes its validation results and accepts reports of incorrect flags for the next model update.",
+   "The board explains the flag and accepts transcript evidence within ten working days. A designated reviewer can change the decision.",
+   "An independent auditor receives the model documentation and can publish an annual finding about the board’s reliance on vendor flags.",
+   "I’m not sure."
+  ],
+  "feedback": [
+   "The vendor’s testing results and error reports can help improve future transcript checks. The fellowship board made this decision. In this elective, you’ll practise identifying who can explain a decision and who has authority to reconsider it.",
+   "The applicant can see which requirement the board says they missed, submit the transcript within the appeal period, and reach a reviewer who can change the decision if the evidence warrants it. Those steps make the board’s challenge process usable.",
+   "An independent audit can reveal patterns in how the board relies on the tool. An annual finding leaves the applicant’s ten-day challenge window unaddressed. This elective explores what different forms of oversight can accomplish and what an individual needs to seek a remedy.",
+   "Start with the board’s ten-day rule. Ask what the applicant needs to know, how they can submit the transcript, and who can reconsider the decision. This elective helps you trace who can act when an AI-assisted decision is challenged."
+  ]
+ }
+];
+const panel=document.querySelector('#panel'), statusLine=document.querySelector('#status');
+const letters='ABCD', ids=items.map((_,i)=>i), answers=[], interests=new Set(), route=new Map();
+const name=i=>'<em>'+items[i].topic+'</em>';
+const missed=i=>answers[i]!==items[i].key;
+const status=i=>answers[i]==null?'Not answered':answers[i]===3?'A place to start':missed(i)?'Worth exploring further':'You identified the key issue';
+const feedback=i=>items[i].feedback[answers[i]];
+const response=i=>letters[answers[i]]+'. '+items[i].choices[answers[i]];
+const get=id=>document.getElementById(id);
+function view(body,first=false){
+  document.querySelector('header').classList.toggle('compact',!first);
+  statusLine.classList.remove('counter');
+  panel.innerHTML='<article>'+body+'</article>';statusLine.textContent='';const h=panel.querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true});window.scrollTo(0,0)
+}
+function question(i){
+  const q=items[i];
+  view((i===0?'<p>Some topics may be familiar and others entirely new. Choose what makes sense to you now. If you’re unsure, choose “I’m not sure.” That helps you find topics to explore. There’s no score, and you can change any recommendation.</p>':'')+'<small>Question '+(i+1)+' of '+items.length+' · '+name(i)+'</small><progress aria-label="Question number" value="'+(i+1)+'" max="'+items.length+'"></progress><h2>'+q.title+'</h2><fieldset><legend>'+q.stem+'</legend>'+q.choices.map((s,j)=>'<label><input type="radio" name="answer" value="'+j+'"'+(answers[i]===j?' checked':'')+'> '+letters[j]+'. '+s+'</label>').join('')+'</fieldset><button id="check"'+(answers[i]==null?' disabled':'')+'>See feedback</button><div id="feedback"></div>'+(i?'<button class="secondary" id="previous">Previous question</button>':''),i===0);
+  if(i)get('previous').onclick=()=>question(i-1);
+  panel.querySelector('fieldset').onchange=()=>{
+    answers[i]=Number(panel.querySelector(':checked').value);
+    get('check').disabled=false;
+  };
+  get('check').onclick=()=>{
+    answers[i]=Number(panel.querySelector(':checked').value);
+    panel.querySelector('fieldset').disabled=true;get('check').hidden=true;
+    const box=get('feedback');box.innerHTML='<div class="note"><strong>Best supported · '+letters[q.key]+'. '+q.choices[q.key]+'</strong><p>'+feedback(i)+'</p></div><button id="next">'+(i+1===items.length?'Choose electives':'Next question')+'</button>';
+    box.tabIndex=-1;box.focus();get('next').onclick=()=>i+1===items.length?interestPage():question(i+1);
+  };
+}
+function interestPage(){
+  view('<h2>Keep up to two electives for interest</h2><button class="secondary" id="lastQuestion">Back to the last question</button><p>These picks have a place in your route regardless of your answer. Next you’ll choose among recommendations based on the scenarios.</p><p>Each label describes your response to one scenario. “You identified the key issue” highlights what you noticed. “Worth exploring further” points to something you may have overlooked. “A place to start” follows an “I’m not sure” response.</p>'+ids.map(i=>'<label><input type="checkbox" value="'+i+'" '+(interests.has(i)?'checked':'')+'> '+name(i)+' · '+status(i)+'</label>').join('')+'<button id="choose">See my recommendations</button>');
+  statusLine.classList.add('counter');
+  const boxes=[...panel.querySelectorAll('input')];
+  function update(){for(const el of boxes)el.disabled=!el.checked&&interests.size>=2;statusLine.textContent=interests.size+' of 2 interest picks kept.'}
+  boxes.forEach(el=>el.onchange=()=>{const i=Number(el.value);if(el.checked)interests.add(i);else interests.delete(i);update()});update();
+  get('lastQuestion').onclick=()=>question(items.length-1);
+  get('choose').onclick=selection;
+}
+function reason(i){return answers[i]===3?'Recommended because you chose “I’m not sure”':'Recommended from your answer'}
+function selection(){
+  route.clear();for(const i of interests)route.set(i,'Kept for interest');
+  const rest=ids.filter(i=>!interests.has(i)),recommended=rest.filter(missed),open=6-route.size;
+  if(recommended.length<=open)for(const i of recommended)route.set(i,reason(i));
+  function option(i){return '<label><input type="checkbox" value="'+i+'" '+(route.has(i)?'checked':'')+'> <strong>'+name(i)+'</strong><br>'+status(i)+(missed(i)?' · '+feedback(i):'')+'</label>'}
+  view('<h2>Choose your six electives</h2>'+(interests.size?'<h3>Kept for interest</h3><ul>'+[...interests].map(i=>'<li>'+name(i)+(missed(i)?'<p>'+feedback(i)+'</p>':'')+'</li>').join('')+'</ul>':'')+'<button id="back">Change interest picks</button><h3>Recommended from your answers</h3><p>'+(recommended.length>open?'There are more suggestions than open places. Choose the ones you most want to explore.':recommended.length?'Suggestions that fit are checked. You can uncheck any of them.':'Your remaining answers matched the best-supported choices. Fill the open places with topics you want to explore.')+'</p>'+recommended.map(option).join('')+(rest.some(i=>!missed(i))?'<h3>Other electives you can choose</h3>'+rest.filter(i=>!missed(i)).map(option).join(''):'')+'<button id="build">View my six electives</button>');
+  statusLine.classList.add('counter');
+  const boxes=[...panel.querySelectorAll('input')];
+  function update(){for(const el of boxes)el.disabled=!el.checked&&route.size>=6;get('build').disabled=route.size!==6;statusLine.textContent=route.size+' of 6 electives selected'}
+  boxes.forEach(el=>el.onchange=()=>{const i=Number(el.value);if(el.checked)route.set(i,missed(i)?reason(i):'Chosen for an open place');else route.delete(i);update()});
+  get('back').onclick=interestPage;get('build').onclick=showRoute;update();
+}
+function recap(i,review=false){
+  const q=items[i];
+  return '<section class="record"><h3>'+name(i)+' · '+status(i)+'</h3><p>Your response: '+response(i)+'</p><details '+(review?'open':'')+'><summary>Question and feedback</summary><p>'+q.stem+'</p><p><strong>Best supported · '+letters[q.key]+'. '+q.choices[q.key]+'</strong></p><p>'+feedback(i)+'</p></details></section>';
+}
+function showRoute(){
+  const unused=ids.filter(i=>!route.has(i));
+  view('<h2>Your six electives</h2><button id="review">Back to questions</button>'+[...route].map(([i,why])=>'<section class="record"><h3>'+name(i)+'</h3><p>'+why+' · '+status(i)+'</p>'+(missed(i)?'<p>'+feedback(i)+'</p>':'')+'<details><summary>Swap this elective</summary><fieldset class="replacements"><legend>Replacement for '+name(i)+'</legend>'+unused.map(j=>'<label><input type="radio" name="replace'+i+'" value="'+j+'"> '+name(j)+'</label>').join('')+'</fieldset><button data-swap="'+i+'" disabled>Apply swap</button></details></section>').join('')+'<h2>Your answer recap</h2>'+ids.map(i=>recap(i)).join('')+'<button id="reset">Retake the self-check</button>');
+  for(const button of panel.querySelectorAll('[data-swap]')){
+    const group=button.previousElementSibling;
+    group.onchange=()=>{button.disabled=false};
+    button.onclick=()=>{
+    const i=Number(button.dataset.swap),j=Number(group.querySelector('input:checked').value);
+    const entries=[...route];route.clear();for(const [k,v] of entries)route.set(k===i?j:k,k===i?'Chosen in a swap':v);
+    interests.delete(i);showRoute();statusLine.innerHTML='Replaced '+name(i)+' with '+name(j)+'.';
+    };
+  }
+  get('review').onclick=()=>{view('<h2>Review your questions</h2><button class="return">Return to my route</button>'+ids.map(i=>recap(i,true)).join('')+'<button class="return">Return to my route</button>');panel.querySelectorAll('.return').forEach(b=>b.onclick=showRoute)};
+  get('reset').onclick=()=>{if(confirm('Clear all responses, interest picks and swaps and start a new attempt?')){answers.length=0;interests.clear();route.clear();question(0)}};
+}
+question(0);
+</script></main></html>
