@@ -331,14 +331,14 @@ const status=i=>answers[i]==null?'Not answered':answers[i]===3?'A place to start
 const feedback=i=>items[i].feedback[answers[i]];
 const response=i=>letters[answers[i]]+'. '+items[i].choices[answers[i]];
 const get=id=>document.getElementById(id);
-function view(body,first=false){
+function view(body,first=false,initialLoad=false){
   document.querySelector('header').classList.toggle('compact',!first);
   statusLine.classList.remove('counter');
-  panel.innerHTML='<article>'+body+'</article>';statusLine.textContent='';const h=panel.querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true});window.scrollTo(0,0)
+  panel.innerHTML='<article>'+body+'</article>';statusLine.textContent='';if(initialLoad)return;const h=panel.querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true});window.scrollTo(0,0)
 }
-function question(i){
+function question(i,initialLoad=false){
   const q=items[i];
-  view((i===0?'<p>Some topics may be familiar and others entirely new. Choose what makes sense to you now. If you’re unsure, choose “I’m not sure.” That helps you find topics to explore. There’s no score, and you can change any recommendation.</p>':'')+'<small>Question '+(i+1)+' of '+items.length+' · '+name(i)+'</small><progress aria-label="Question number" value="'+(i+1)+'" max="'+items.length+'"></progress><h2>'+q.title+'</h2><fieldset><legend>'+q.stem+'</legend>'+q.choices.map((s,j)=>'<label><input type="radio" name="answer" value="'+j+'"'+(answers[i]===j?' checked':'')+'> '+letters[j]+'. '+s+'</label>').join('')+'</fieldset><button id="check"'+(answers[i]==null?' disabled':'')+'>See feedback</button><div id="feedback"></div>'+(i?'<button class="secondary" id="previous">Previous question</button>':''),i===0);
+  view((i===0?'<p>Some topics may be familiar and others entirely new. Choose what makes sense to you now. If you’re unsure, choose “I’m not sure.” That helps you find topics to explore. There’s no score, and you can change any recommendation.</p>':'')+'<small>Question '+(i+1)+' of '+items.length+' · '+name(i)+'</small><progress aria-label="Question number" value="'+(i+1)+'" max="'+items.length+'"></progress><h2>'+q.title+'</h2><fieldset><legend>'+q.stem+'</legend>'+q.choices.map((s,j)=>'<label><input type="radio" name="answer" value="'+j+'"'+(answers[i]===j?' checked':'')+'> '+letters[j]+'. '+s+'</label>').join('')+'</fieldset><button id="check"'+(answers[i]==null?' disabled':'')+'>See feedback</button><div id="feedback"></div>'+(i?'<button class="secondary" id="previous">Previous question</button>':''),i===0,initialLoad);
   if(i)get('previous').onclick=()=>question(i-1);
   panel.querySelector('fieldset').onchange=()=>{
     answers[i]=Number(panel.querySelector(':checked').value);
@@ -392,5 +392,5 @@ function showRoute(){
   get('review').onclick=()=>{view('<h2>Review your questions</h2><button class="return">Return to my route</button>'+ids.map(i=>recap(i,true)).join('')+'<button class="return">Return to my route</button>');panel.querySelectorAll('.return').forEach(b=>b.onclick=showRoute)};
   get('reset').onclick=()=>{if(confirm('Clear all responses, interest picks and swaps and start a new attempt?')){answers.length=0;interests.clear();route.clear();question(0)}};
 }
-question(0);
+question(0,true);
 </script></main></html>
