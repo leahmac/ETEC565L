@@ -69,17 +69,17 @@ const items=[
   "number": 3,
   "topic": "Understanding language models",
   "title": "Why did the answer change?",
-  "key": 1,
+  "key": 0,
   "stem": "You upload a washing machine manual and ask an AI assistant if you can use the quick cycle for wool. It says yes. Its source panel shows only the quick cycle’s temperature settings. You paste a passage that says to use the wool cycle for woollens. Now it recommends the wool cycle. What best explains the change?",
   "choices": [
-   "The assistant had a second chance to reason through the same information about the wash temperature.",
    "The passage you pasted gave the model new context to draw on when generating its reply.",
+   "The assistant had a second chance to reason through the same information about the wash temperature.",
    "The first reply shows the model weighed both passages and gave more weight to the temperature settings.",
    "I’m not sure."
   ],
   "feedback": [
-   "A second reply can differ even when you repeat a question. Here you also supplied a specific instruction about wool. This elective explores how the text available to a language model shapes what it generates.",
    "You changed the information available for the next reply. A tool may pass along only part of an uploaded manual. The model can use the passage you paste without any change to its training.",
+   "A second reply can differ even when you repeat a question. Here you also supplied a specific instruction about wool. This elective explores how the text available to a language model shapes what it generates.",
    "Uploading the manual tells you what the tool could search. The source panel gives you a clue about which passage reached the model. This elective helps you distinguish those two steps before inferring that the model weighed conflicting instructions.",
    "Compare the text shown in the source panel with the sentence you pasted. Which one mentions wool? This elective explores how a tool selects passages and how a language model uses them to generate a reply."
   ]
@@ -259,18 +259,18 @@ const items=[
   "number": 14,
   "topic": "AI across the research lifecycle",
   "title": "Is there really a consensus?",
-  "key": 1,
+  "key": 2,
   "stem": "You’re exploring an unfamiliar research topic and ask an AI-powered research assistant to summarize what is known about it. The assistant reports that most studies support a particular conclusion. It provides eight references. You locate all eight papers, read them and confirm that the assistant has accurately represented their findings. How much confidence should you now have in the assistant’s conclusion about the state of the research?",
   "choices": [
    "Considerable confidence, because you have independently verified both the existence of the cited studies and the accuracy of their summaries.",
-   "Some confidence in its account of those eight studies, but you still need to investigate how the tool selected them and whether it overlooked research with different findings.",
    "Greater confidence if a second AI research assistant independently produces a similar conclusion and cites several of the same studies.",
+   "Some confidence in its account of those eight studies, but you still need to investigate how the tool selected them and whether it overlooked research with different findings.",
    "I’m not sure."
   ],
   "feedback": [
    "Reading the papers was a valuable check. All eight summaries could be accurate even if the tool missed a large body of conflicting evidence. In <em>AI across the research lifecycle</em>, you’ll explore how to check the coverage of an AI-assisted search.",
-   "You distinguished confidence in the eight summaries from confidence in the wider claim. Checking which sources the tool searched and looking for studies with different findings would help you judge how well those eight represent the field.",
    "A second tool can help you find additional papers. Overlapping citations could also mean both tools favour the same prominent studies. In <em>AI across the research lifecycle</em>, you’ll explore how to look for evidence both tools may have missed.",
+   "You distinguished confidence in the eight summaries from confidence in the wider claim. Checking which sources the tool searched and looking for studies with different findings would help you judge how well those eight represent the field.",
    "Suppose the tool found eight studies in favour and missed twelve with mixed results. Which part of its answer would you reconsider? In <em>AI across the research lifecycle</em>, you’ll investigate how AI tools shape the evidence you see."
   ]
  },
