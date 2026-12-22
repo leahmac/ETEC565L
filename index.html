@@ -34,7 +34,7 @@ button:not(:disabled):hover{text-decoration:underline;text-underline-offset:3px}
  select{padding:9px 5px;min-height:46px}
  #status.counter{font-size:.96rem}
 }
-em{font-style:italic}.replacements legend{margin-bottom:4px}.replacements label{display:flex;align-items:baseline;gap:5px}.replacements input{flex-shrink:0}.replacements em{min-width:0}
+em{font-style:italic}
 
 .identified{--accent:#368573;--ink:#205B48}
 .explore{--accent:#C68A48;--ink:#854510}
@@ -44,7 +44,15 @@ em{font-style:italic}.replacements legend{margin-bottom:4px}.replacements label{
 .outcome span{font-weight:800;color:var(--accent);font-size:1.14em}
 .note .outcome{font-size:1.1em}
 .note p:last-child{margin-bottom:0}
-</style><main><header><h1>Find your AI literacy route</h1><p>Try 15 scenarios, then choose six electives. You’ll also complete three required modules, <em>Understanding AI literacy</em>, <em>Applied ethics for AI users</em> and <em>Capstone</em>. This private, ungraded check runs in this tab. Refreshing clears your answers.</p></header><p role="status" aria-atomic="true" id="status"></p><section id="panel"></section><script>
+#status.counter a{color:white;margin-left:.6em;text-underline-offset:3px}
+.pick{padding:14px;margin:12px 0}
+.pick strong{display:flex;align-items:baseline;gap:7px}
+.pick input{flex:none}
+.pick .outcome{margin:5px 0}
+.pick .why{display:block}
+#transfer{scroll-margin-top:1rem}
+#manual{width:100%;height:44px;font:inherit}
+</style><main><header><h1>Find your AI literacy route</h1><p>Try 15 scenarios and shortlist any electives you’d like to explore. Choose six later, after reviewing the learning objectives. You’ll also complete three required modules, <em>Understanding AI literacy</em>, <em>Applied ethics for AI users</em> and <em>Capstone</em>. This private, ungraded check runs in this tab. Refreshing clears your answers and shortlist.</p></header><p role="status" aria-atomic="true" id="status"></p><section id="panel"></section><script>
 const items=[
  {
   "number": 2,
@@ -333,7 +341,7 @@ const items=[
  }
 ];
 const panel=document.querySelector('#panel'), statusLine=document.querySelector('#status');
-const letters='ABCD', ids=items.map((_,i)=>i), answers=[], interests=new Set(), route=new Map();
+const letters='ABCD', ids=items.map((_,i)=>i), answers=[], shortlist=new Set();
 const name=i=>'<em>'+items[i].topic+'</em>';
 const missed=i=>answers[i]!==items[i].key;
 const status=i=>answers[i]==null?'Not answered':answers[i]===3?'A place to start':missed(i)?'Worth exploring further':'You identified the key issue';
@@ -358,58 +366,61 @@ function question(i,initialLoad=false){
   get('check').onclick=()=>{
     answers[i]=Number(panel.querySelector(':checked').value);
     panel.querySelector('fieldset').disabled=true;get('check').hidden=true;
-    const box=get('feedback');box.innerHTML='<div class="note '+outcome(i)+'">'+tag(i)+'<p>You chose '+letters[answers[i]]+'.</p><strong>Best-supported response · '+letters[q.key]+'. '+q.choices[q.key]+'</strong><p>'+feedback(i)+'</p></div><button id="next">'+(i+1===items.length?'Choose electives':'Next question')+'</button>';
-    box.tabIndex=-1;box.focus();get('next').onclick=()=>i+1===items.length?interestPage():question(i+1);
+    const box=get('feedback');box.innerHTML='<div class="note '+outcome(i)+'">'+tag(i)+'<p>You chose '+letters[answers[i]]+'.</p><strong>Best-supported response · '+letters[q.key]+'. '+q.choices[q.key]+'</strong><p>'+feedback(i)+'</p></div><button id="next">'+(i+1===items.length?'Build my shortlist':'Next question')+'</button>';
+    box.tabIndex=-1;box.focus();get('next').onclick=()=>i+1===items.length?buildList():question(i+1);
   };
-}
-function interestPage(){
-  view('<h2>Keep up to two electives for interest</h2><button class="secondary" id="lastQuestion">Back to the last question</button><p>These picks have a place in your route regardless of your answer. Next you’ll choose among recommendations based on the scenarios.</p><p>Each label describes your response to one scenario. “You identified the key issue” highlights what you noticed. “Worth exploring further” points to something you may have overlooked. “A place to start” follows an “I’m not sure” response.</p>'+ids.map(i=>'<label><input type="checkbox" value="'+i+'" '+(interests.has(i)?'checked':'')+'> '+name(i)+' · '+tag(i)+'</label>').join('')+'<button id="choose">See my recommendations</button>');
-  statusLine.classList.add('counter');
-  const boxes=[...panel.querySelectorAll('input')];
-  function update(){for(const el of boxes)el.disabled=!el.checked&&interests.size>=2;statusLine.textContent=interests.size+' of 2 interest picks kept.'}
-  boxes.forEach(el=>el.onchange=()=>{const i=Number(el.value);if(el.checked)interests.add(i);else interests.delete(i);update()});update();
-  get('lastQuestion').onclick=()=>question(items.length-1);
-  get('choose').onclick=selection;
-}
-function reason(i){return answers[i]===3?'Recommended because you chose “I’m not sure”':'Recommended from your answer'}
-function selection(){
-  route.clear();for(const i of interests)route.set(i,'Kept for interest');
-  const rest=ids.filter(i=>!interests.has(i)),recommended=rest.filter(missed),open=6-route.size;
-  if(recommended.length<=open)for(const i of recommended)route.set(i,reason(i));
-  function option(i){return '<label><input type="checkbox" value="'+i+'" '+(route.has(i)?'checked':'')+'> <strong>'+name(i)+'</strong><br>'+tag(i)+(missed(i)?' · '+feedback(i):'')+'</label>'}
-  view('<h2>Choose your six electives</h2>'+(interests.size?'<h3>Kept for interest</h3><ul>'+[...interests].map(i=>'<li>'+name(i)+(missed(i)?'<p>'+feedback(i)+'</p>':'')+'</li>').join('')+'</ul>':'')+'<button id="back">Change interest picks</button><h3>Recommended from your answers</h3><p>'+(recommended.length>open?'There are more suggestions than open places. Choose the ones you most want to explore.':recommended.length?'Suggestions that fit are checked. You can uncheck any of them.':'Your remaining answers matched the best-supported choices. Fill the open places with topics you want to explore.')+'</p>'+recommended.map(option).join('')+(rest.some(i=>!missed(i))?'<h3>Other electives you can choose</h3>'+rest.filter(i=>!missed(i)).map(option).join(''):'')+'<button id="build">View my six electives</button>');
-  statusLine.classList.add('counter');
-  const boxes=[...panel.querySelectorAll('input')];
-  function update(){for(const el of boxes)el.disabled=!el.checked&&route.size>=6;get('build').disabled=route.size!==6;statusLine.textContent=route.size+' of 6 electives selected'}
-  boxes.forEach(el=>el.onchange=()=>{const i=Number(el.value);if(el.checked)route.set(i,missed(i)?reason(i):'Chosen for an open place');else route.delete(i);update()});
-  get('back').onclick=interestPage;get('build').onclick=showRoute;update();
 }
 function recap(i,review=false){
   const q=items[i];
   return '<section class="record"><h3>'+name(i)+' · '+tag(i)+'</h3><p>Your response: '+response(i)+'</p><details '+(review?'open':'')+'><summary>Question and feedback</summary><p>'+q.stem+'</p><p><strong>Best-supported response · '+letters[q.key]+'. '+q.choices[q.key]+'</strong></p><p>'+feedback(i)+'</p></details></section>';
 }
-function showRoute(){
-  const unused=ids.filter(i=>!route.has(i));
-  view('<h2>Your six electives</h2><p><strong>Your route is flexible.</strong> Save a copy of these suggestions for your learning plan. You can change your choices as you work through the course.</p><button id="review">Back to questions</button>'+[...route].map(([i,why])=>'<section class="record"><h3>'+name(i)+'</h3><p>'+why+' · '+tag(i)+'</p>'+(missed(i)?'<p>'+feedback(i)+'</p>':'')+'<details><summary>Swap this elective</summary><fieldset class="replacements"><legend>Replacement for '+name(i)+'</legend>'+unused.map(j=>'<label><input type="radio" name="replace'+i+'" value="'+j+'"> '+name(j)+'</label>').join('')+'</fieldset><button data-swap="'+i+'" disabled>Apply swap</button></details></section>').join('')+'<section class="note"><h2>Review your learning objectives</h2><p>Continue with these six electives. You can change your choices as you explore the learning objectives.</p><button id="continue">Continue to the learning objectives self-check →</button><button class="secondary" id="copyRoute">Copy my personalized link</button><p><small>The link includes only your six choices. Anyone with the link can see them. Your answers and feedback stay here.</small></p><p role="status" id="copyStatus"></p><input hidden readonly id="manual" aria-label="Your personalized link" style="width:100%;height:44px;font:inherit"></section><h2>Your answer recap</h2>'+ids.map(i=>recap(i)).join('')+'<button id="reset">Retake the Route Finder</button>');
-  const target=new URL('self-check.html',location.href);
-  target.hash='route='+[...route.keys()].map(i=>items[i].number).join(',');
-  get('continue').onclick=()=>location.assign(target.href);
-  get('copyRoute').onclick=async()=>{
-    const result=get('copyStatus'),manual=get('manual');
-    try{await navigator.clipboard.writeText(target.href);result.textContent='Link copied. Save it to return to these six choices.'}
-    catch{manual.value=target.href;manual.hidden=false;manual.focus();manual.select();result.textContent='Copy the selected link below.'}
-  };
-  for(const button of panel.querySelectorAll('[data-swap]')){
-    const group=button.previousElementSibling;
-    group.onchange=()=>{button.disabled=false};
-    button.onclick=()=>{
-    const i=Number(button.dataset.swap),j=Number(group.querySelector('input:checked').value);
-    const entries=[...route];route.clear();for(const [k,v] of entries)route.set(k===i?j:k,k===i?'Chosen in a swap':v);
-    interests.delete(i);showRoute();statusLine.innerHTML='Replaced '+name(i)+' with '+name(j)+'.';
-    };
+
+function buildList(){
+  function group(kind,title){
+    const groupIds=ids.filter(i=>outcome(i)===kind);
+    if(!groupIds.length)return '';
+    return '<h3>'+title+'</h3>'+groupIds.map(i=>
+      '<label class="pick"><strong><input type="checkbox" aria-labelledby="name'+i+'" value="'+i+'" '+(shortlist.has(i)?'checked':'')+'><span id="name'+i+'">'+name(i)+'</span></strong>'+tag(i)+'<span class="why">'+feedback(i)+'</span></label>'
+    ).join('');
   }
-  get('review').onclick=()=>{view('<h2>Review your questions</h2><button class="return">Return to my route</button>'+ids.map(i=>recap(i,true)).join('')+'<button class="return">Return to my route</button>');panel.querySelectorAll('.return').forEach(b=>b.onclick=showRoute)};
-  get('reset').onclick=()=>{if(confirm('Clear all responses, interest picks and swaps and start a new attempt?')){answers.length=0;interests.clear();route.clear();question(0)}};
+  view('<h2>Build your shortlist</h2><p>Select any electives you’d like to explore. Your answers offer starting points. You can follow a new interest, build on a strength or explore a topic you found challenging.</p><p>Six to nine electives can be a manageable starting point, but any number is fine. You’ll choose six for your provisional plan after reviewing the learning objectives.</p>'+
+    '<button class="secondary" id="review">Back to questions</button> <a href="#transfer" id="skip">Skip to next steps</a>'+
+    group('explore','Topics you might want to explore further')+
+    group('unsure','Topics you might want to get to know')+
+    group('identified','Topics you may already know something about')+
+    '<section class="note" id="transfer" tabindex="-1"><h3>Explore the learning objectives</h3><p>Your shortlisted electives will be marked <strong>Considering</strong>. You can explore all 15 at any time. If you prefer, go straight to all 15 without shortlisting any.</p>'+
+    '<button id="continue">Explore the learning objectives for my shortlist →</button><button class="secondary" id="all">Explore all 15 electives →</button>'+
+    '<p><small>The self-check opens here. Only the elective choices travel with you. Your answers and feedback stay in the Route Finder. Anyone with a copied link can see the shortlist.</small></p>'+
+    '<button class="secondary" id="copyRoute">Copy my shortlist link</button><p id="copyStatus" role="status"></p><input id="manual" readonly hidden aria-label="Shortlist link"></section>'+
+    '<button id="reset" class="secondary">Retake the Route Finder</button>');
+  statusLine.classList.add('counter');
+  statusLine.innerHTML='<span id="number"></span> <a id="jump" href="#transfer">Next steps ↓</a>';
+  const jump=e=>{e.preventDefault();get('transfer').focus();get('transfer').scrollIntoView({block:'start'})};
+  get('jump').onclick=get('skip').onclick=jump;
+  function update(){
+    get('number').textContent=shortlist.size+(shortlist.size===1?' elective':' electives')+' shortlisted';
+    get('continue').disabled=get('copyRoute').disabled=!shortlist.size;
+    get('copyStatus').textContent='';get('manual').hidden=true;
+  }
+  panel.querySelectorAll('.pick input').forEach(box=>box.onchange=()=>{
+    if(box.checked)shortlist.add(+box.value);else shortlist.delete(+box.value);
+    update();
+  });
+  update();
+  function link(all=false){
+    const target=new URL('self-check.html',location.href);
+    if(shortlist.size)target.hash=(all?'browse=':'shortlist=')+[...shortlist].map(i=>items[i].number).join(',');
+    return target.href;
+  }
+  get('continue').onclick=()=>location.assign(link());
+  get('all').onclick=()=>location.assign(link(true));
+  get('copyRoute').onclick=async()=>{
+    const result=get('copyStatus'),manual=get('manual'),url=link();
+    try{await navigator.clipboard.writeText(url);if(url===link())result.textContent='Link copied. Open it to revisit this shortlist in the self-check.'}
+    catch{manual.value=link();manual.hidden=false;manual.focus();manual.select();result.textContent='Copy the selected link below.'}
+  };
+  get('review').onclick=()=>{view('<h2>Review your questions</h2><button class="return">Return to my shortlist</button>'+ids.map(i=>recap(i,true)).join('')+'<button class="return">Return to my shortlist</button>');panel.querySelectorAll('.return').forEach(b=>b.onclick=buildList)};
+  get('reset').onclick=()=>{if(confirm('Clear your answers and shortlist and start again?')){answers.length=0;shortlist.clear();question(0)}};
 }
 question(0,true);
 </script></main></html>
