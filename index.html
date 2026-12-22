@@ -49,20 +49,20 @@ const items=[
  {
   "number": 2,
   "topic": "AI conceptual foundations",
-  "title": "Did the update improve the predictions?",
+  "title": "What did the AI learn?",
   "key": 1,
-  "stem": "A library’s AI tool suggests Architecture for a book about balcony gardening. A cataloguer changes the heading to Gardening. The vendor will update the model next month. How could the library check whether the update improves suggestions for other books about gardening in small spaces?",
+  "stem": "Researchers train an AI system to distinguish photographs of wolves from photographs of domestic dogs. It performs exceptionally well in their initial tests. When they try it on photographs taken in different environments, however, it frequently identifies dogs playing in snow as wolves and wolves photographed in grassy fields as dogs. What is the most likely explanation?",
   "choices": [
-   "After the update, open the catalogue from another account and check which heading appears for the original book.",
-   "Before and after the update, compare suggestions for the same new books with a cataloguer’s independently chosen headings.",
-   "After the update, submit the original book again and check whether the tool now suggests Gardening.",
+   "The model needs more examples of different breeds of dogs to learn which physical characteristics distinguish dogs from wolves.",
+   "The model may have learned that snow is a useful predictor of wolves because of patterns in the photographs it was trained on.",
+   "The model has learned to distinguish wolves from dogs, but unfamiliar backgrounds are interfering with its ability to recognize the animals.",
    "I’m not sure."
   ],
   "feedback": [
-   "This checks whether people can see the saved correction. <em>AI conceptual foundations</em> distinguishes a change in the catalogue from a change in what the model predicts for new books.",
-   "Comparing the same books before and after the update gives you evidence about performance on those books. You can make that comparison without seeing the training data. Whether the original correction was used in training is a separate question.",
-   "This checks what happens with the original book. The tool might reuse its saved heading. <em>AI conceptual foundations</em> gives you practice testing predictions on fresh examples after a model update.",
-   "Start with the headings you can observe. A saved correction changes one catalogue record. In <em>AI conceptual foundations</em>, you’ll try a before-and-after test to see whether retraining changes how a model handles new examples."
+   "More breeds could help if the model struggled with particular dogs. That leaves the errors with wolves on grass unexplained. In <em>AI conceptual foundations</em>, you’ll explore how the background in a training photo can become a clue the model uses.",
+   "You spotted a possible shortcut. If wolves usually appeared in snow during training, snow could help the model predict “wolf” even when the animal was a dog. Trying the same animal against different backgrounds would help test that explanation.",
+   "Backgrounds do seem to matter. The initial tests leave open whether the model ever relied on the animals’ features. In <em>AI conceptual foundations</em>, you’ll explore how a model can do well on a test by using an unexpected clue.",
+   "Start with the dogs in snow. What do those photos have in common with photos the model might have seen of wolves? In <em>AI conceptual foundations</em>, you’ll explore how a model learns patterns from examples."
   ]
  },
  {
@@ -144,39 +144,39 @@ const items=[
  {
   "number": 7,
   "topic": "AI and cultural diversity: Representation, expression, and community agency",
-  "title": "What changes when AI makes a request more polite?",
+  "title": "Whose idea of professional writing?",
   "key": 2,
-  "stem": "Students try a multilingual AI writing tool. It changes “We’re asking the program to set a deadline for feedback” to “I’d appreciate any feedback when you have time.” Some welcome the softer tone. Others say it turns a group request into a personal favour. How should the writing centre decide whether to make this style the default?",
+  "stem": "You and several international colleagues are preparing contributions to a collaborative publication. Each of you uses the same AI writing assistant to improve the clarity of your contribution. When you compare the revised texts, you notice that the assistant has consistently removed personal anecdotes, replaced collective expressions such as “we” with more impersonal language, and reorganized arguments so that the main claim appears at the beginning. The writing is grammatically excellent, but your contributions now sound remarkably similar. What might explain this?",
   "choices": [
-   "Ask multilingual writing tutors to compare both versions for clarity and tone, and adopt the version they judge most suitable.",
-   "Ask students to vote for the version they find most respectful, and use the majority choice as the default.",
-   "Have students try both versions for their own purposes, choose their wording and help decide on the default.",
+   "The AI has identified features that make academic writing easier to understand across different cultural and linguistic backgrounds.",
+   "The AI is prioritizing grammatical consistency, which inevitably reduces some of the stylistic differences between writers.",
+   "The AI may be reproducing particular cultural and rhetorical conventions learned from its training data, treating them as general indicators of good writing.",
    "I’m not sure."
   ],
   "feedback": [
-   "Writing tutors can explain how the versions differ in clarity and tone. The students also need a say in whether the wording serves their purpose. This elective explores whose judgement shapes what an AI writing tool treats as appropriate.",
-   "A vote shows which version more students prefer in this example. Trying the options with students who have different goals can reveal what a single default would make harder for some of them to express. This elective examines differences within a community and how those differences can inform design.",
-   "This lets students assess whether a revision serves their own purpose and gives them a role in setting the default. It also makes room for different preferences among writers who use the same tool.",
-   "Compare who is speaking and what they’re asking for in each version. One makes a group request for a deadline. The other asks for individual feedback whenever it’s convenient. This elective explores how AI revisions can shift meaning and who gets to decide whether the shift is welcome."
+   "Some readers may welcome a claim up front. We haven’t heard how different readers understood either version. In <em>AI and cultural diversity: Representation, expression, and community agency</em>, you’ll examine whose expectations an AI tool may be using when it edits for clarity.",
+   "“We” can be perfectly grammatical. Removing it may change how authors express collective responsibility. In <em>AI and cultural diversity: Representation, expression, and community agency</em>, you’ll explore how to spot edits that change a writer’s voice under the guise of correcting language.",
+   "You noticed that the edits all move the writers towards a particular idea of good writing. An assistant may favour conventions common in its examples even when a personal story or a collective voice serves the writer’s purpose.",
+   "Think about a story that helps readers understand why a claim matters. What might disappear if the assistant cuts it? In <em>AI and cultural diversity: Representation, expression, and community agency</em>, you’ll explore how AI editing can privilege particular ways of communicating."
   ]
  },
  {
   "number": 8,
   "topic": "AI, Indigenous knowledge, and data sovereignty",
-  "title": "Who controls the next use of a speech tool?",
+  "title": "What happens when the recordings are returned?",
   "key": 2,
-  "stem": "A Nation commissions a speech tool for community classes. Contributors agree to that use. Under this fictional agreement, the Nation’s language council must approve adaptations and can pause use during a review. The university will maintain the tool. All three proposals keep recordings on the Nation’s server. Which proposal lets the council exercise both powers after handover?",
+  "stem": "A First Nation partners with university researchers to develop an AI speech recognition tool to support language revitalization. With community approval, researchers use recordings of fluent speakers to train the model. At the end of the project, the researchers return all recordings to the Nation and delete their own copies. They propose retaining the trained model for future research, explaining that they will no longer need access to the original recordings. Why might the Nation’s language council still have concerns about this arrangement?",
   "choices": [
-   "The university keeps a working copy of the model. The council controls access to recordings and approves requests for more training material.",
-   "The council receives advance notice of adaptations and can object. The university’s research board settles objections and authorizes releases.",
-   "The university maintains the tool on a system the Nation controls. The council approves adaptations and can disable access during reviews.",
+   "The main concern is whether the researchers have permanently deleted all backup copies of the original recordings.",
+   "The researchers should obtain permission from individual speakers before using the model in future research, since their voices contributed to its development.",
+   "The trained model retains patterns learned from the community’s language. Decisions about its future use and adaptation may therefore remain matters of collective authority, even after the recordings are returned.",
    "I’m not sure."
   ],
   "feedback": [
-   "The council controls the recordings and can decide whether to supply more training material. The university still holds a working copy of the trained model. Ask what gives the council authority over adaptations and the ability to pause use of that copy. In this elective, you’ll trace those powers beyond the original recordings.",
-   "Advance notice and a chance to object give the council a voice. The university’s research board still makes the release decision. Under this agreement, the council needs authority to approve an adaptation and suspend access. This elective explores how to tell who has the final say.",
-   "This arrangement gives the council both powers in the agreement: it can authorize an adaptation and suspend access while concerns are reviewed. In practice, maintenance funding can support the people who carry out the council’s decisions.",
-   "Start by tracing two decisions: who can approve a new use, and who can pause access while concerns are reviewed? All three proposals store the recordings in the same place. In this elective, you’ll practise checking whether an arrangement lets the relevant Indigenous authority exercise its agreed powers."
+   "Checking backups helps protect the recordings. Even with every copy deleted, researchers could still use the trained tool. In <em>AI, Indigenous knowledge, and data sovereignty</em>, you’ll consider how a Nation can exercise authority over what happens to the model.",
+   "Individual speakers’ consent matters. It leaves open who can authorize a new use on behalf of the Nation. In <em>AI, Indigenous knowledge, and data sovereignty</em>, you’ll explore how individual consent and collective decision-making work together.",
+   "You recognized that researchers can keep using patterns learned from the recordings. The Nation’s approval for language revitalization doesn’t by itself settle whether researchers may adapt the model for another purpose.",
+   "Imagine that the researchers want to build a second tool without asking for any more recordings. Who should be able to say yes or no? In <em>AI, Indigenous knowledge, and data sovereignty</em>, you’ll explore how a Nation can set terms for future uses of a trained model."
   ]
  },
  {
@@ -258,77 +258,77 @@ const items=[
  {
   "number": 14,
   "topic": "AI across the research lifecycle",
-  "title": "Which papers disappeared?",
+  "title": "Is there really a consensus?",
   "key": 1,
-  "stem": "Your group is reviewing research on work placements. An AI tool screened the abstracts. Two readers checked every paper it kept. Older studies often use terms like “practicum” or “field placement.” You have one day to check whether the tool missed relevant older studies. What should you do?",
+  "stem": "You’re exploring an unfamiliar research topic and ask an AI-powered research assistant to summarize what is known about it. The assistant reports that most studies support a particular conclusion. It provides eight references. You locate all eight papers, read them and confirm that the assistant has accurately represented their findings. How much confidence should you now have in the assistant’s conclusion about the state of the research?",
   "choices": [
-   "Ask a third reader to check the included papers independently and resolve disagreements about which studies qualify.",
-   "Check a sample of excluded papers across years and terms. Look for patterns in what the tool missed.",
-   "Run the excluded abstracts through a second model and concentrate human review on records where the models disagree.",
+   "Considerable confidence, because you have independently verified both the existence of the cited studies and the accuracy of their summaries.",
+   "Some confidence in its account of those eight studies, but you still need to investigate how the tool selected them and whether it overlooked research with different findings.",
+   "Greater confidence if a second AI research assistant independently produces a similar conclusion and cites several of the same studies.",
    "I’m not sure."
   ],
   "feedback": [
-   "A third reader could help resolve whether papers already included belong in the review. To find relevant older papers that may have been missed, check the set-aside papers. This elective shows how a screening decision can shape the evidence available at later stages.",
-   "Checking papers the tool set aside lets you see whether it missed relevant work and whether those misses cluster around particular years or terms. Keep the original decisions so you can explain what the tool did and what your group changed. A sample can reveal a problem, though the rest of the set still needs scrutiny if you find one.",
-   "A second model may flag some missed papers. Checking only where the models disagree leaves out papers both might have missed because of the same terminology. This elective gives you practice designing an independent check against the original sources.",
-   "Start with the papers the tool set aside. Check some from different years against your review criteria, including papers that use terms like “practicum.” This elective explores how to find and document omissions before they shape a research conclusion."
+   "Reading the papers was a valuable check. All eight summaries could be accurate even if the tool missed a large body of conflicting evidence. In <em>AI across the research lifecycle</em>, you’ll explore how to check the coverage of an AI-assisted search.",
+   "You distinguished confidence in the eight summaries from confidence in the wider claim. Checking which sources the tool searched and looking for studies with different findings would help you judge how well those eight represent the field.",
+   "A second tool can help you find additional papers. Overlapping citations could also mean both tools favour the same prominent studies. In <em>AI across the research lifecycle</em>, you’ll explore how to look for evidence both tools may have missed.",
+   "Suppose the tool found eight studies in favour and missed twelve with mixed results. Which part of its answer would you reconsider? In <em>AI across the research lifecycle</em>, you’ll investigate how AI tools shape the evidence you see."
   ]
  },
  {
   "number": 15,
   "topic": "Identifying and evaluating AI risks",
-  "title": "How often might captions mislead people?",
+  "title": "How reassuring is 98% accuracy?",
   "key": 0,
-  "stem": "At a public talk, live AI captions dropped the word “not”. Several audience members understood the opposite of what the speaker meant. In a separate test, captions reversed the meaning of 6 of 20 sentences chosen because they were hard to hear. What can organizers conclude about the risk at future talks?",
+  "stem": "You’re helping organize a public lecture series that will use AI-generated live captions. The provider reports that its system correctly transcribes 98% of spoken words. During a trial, you notice that most errors involve minor differences in wording. Occasionally, however, the system drops a negative, substitutes one technical term for another or changes a numerical value. A colleague argues that the risk of misleading audience members is very low, given the system’s reported accuracy. How would you evaluate that claim?",
   "choices": [
-   "Misunderstandings can happen. To estimate how often, study typical talks and check how people using captions understand the speakers.",
-   "Expect about six reversals per twenty sentences at future talks and adjust for how many people use captions.",
-   "Estimate the risk from the number of complaints per attendee at past talks, since complaints reflect actual events.",
+   "Overall accuracy tells us little about how frequently errors change the meaning of what is said or what consequences those errors might have for people relying on captions.",
+   "The reported accuracy is reassuring, provided the trial confirms that the system achieves a similar level of accuracy with the speakers involved.",
+   "The most useful comparison would be with the accuracy of human captioners, since human transcription also introduces errors.",
    "I’m not sure."
   ],
   "feedback": [
-   "The incident shows how a caption error can change someone’s understanding. The test shows what can go wrong under difficult conditions. To estimate how often people are misled, you’d need typical examples and evidence about what audiences understood.",
-   "The test tells you how the captions handled deliberately difficult sentences. How often do those conditions arise at an ordinary talk? This elective helps you decide when a test result can support a prediction about everyday use.",
-   "Complaints document problems people noticed and reported. Someone who trusted a reversed caption might never know to complain. This elective explores whose experiences a risk estimate captures and whose it misses.",
-   "Start with the missing “not”. What happened to the meaning, and how did people understand it? This elective helps you separate evidence that harm can occur from evidence about how often it occurs."
+   "You spotted what the percentage leaves out. A missing “not” can reverse a speaker’s meaning. To judge the risk, you’d want to know how often such changes occur and what people relying on the captions take away.",
+   "Testing the actual speakers makes the estimate more relevant. Two talks with the same word accuracy could still differ sharply in how often captions change the message. In <em>Identifying and evaluating AI risks</em>, you’ll connect performance figures to possible consequences for listeners.",
+   "Human captions provide a useful comparison when choosing a service. Even the more accurate service could mislead listeners. In <em>Identifying and evaluating AI risks</em>, you’ll explore how to assess the likelihood and seriousness of errors that change meaning.",
+   "Imagine a caption drops “very” in one sentence and “not” in another. Each counts as one error. In <em>Identifying and evaluating AI risks</em>, you’ll explore what those errors could mean for someone following the talk through captions."
   ]
  },
  {
   "number": 16,
   "topic": "AI risk mitigation, responsible use, and legitimate refusal",
-  "title": "Two queues, one deadline",
+  "title": "Can I opt out of the AI meeting assistant?",
   "key": 2,
-  "stem": "A college plans to use AI to sort requests for exam accommodations. Students can opt for human review without AI. Both routes use the same staff and criteria, but human review usually takes ten days. The deadline is in seven days. What would make the choice meaningful?",
+  "stem": "Your interdisciplinary research group has started using an AI meeting assistant that records discussions, generates transcripts and produces summaries and action items. One member is uncomfortable having their contributions processed by AI. The group wants to accommodate their concerns while continuing to benefit from the tool. Which arrangement would give that member a meaningful opportunity to opt out of AI processing?",
   "choices": [
-   "Put estimated waits beside both options and ask students to confirm their choice before entering either queue.",
-   "Have an accessibility officer audit both queues after exams and authorize priority processing for students affected by delays next term.",
-   "Reserve staff time for timely human review and empower the accessibility officer to intervene before the deadline.",
+   "Configure the assistant to remove the member’s name and other identifying information from the transcript and summary.",
+   "Give the member access to the AI-generated transcript and allow them to remove their contributions before it is circulated.",
+   "Switch off the assistant during discussions in which the member participates and use human-written notes for those discussions.",
    "I’m not sure."
   ],
   "feedback": [
-   "Showing the wait times helps students make an informed choice. With a ten-day wait and seven days left, students who choose human review could still miss the deadline. This elective asks what makes an alternative usable in practice.",
-   "An audit after exams can help staff understand delays and improve the process next term. Students waiting now need a decision while accommodations can still be arranged. In this elective, you’ll examine when a safeguard needs to take effect to prevent harm.",
-   "Reserved staff time makes it possible to choose human review and still get a decision before the deadline. An officer with authority can act when a delay threatens that option. During the pilot, track actual waits and whether students receive decisions in time to arrange their accommodations.",
-   "Compare the wait with the deadline. If human review usually takes ten days and there are seven days left, ask what would let a student choose that route and still receive a decision in time. This elective helps you assess whether safeguards work under the conditions people actually face."
+   "Removing identifiers can reduce what the transcript reveals about the speaker. The assistant still processes their words to produce it. In <em>AI risk mitigation, responsible use, and legitimate refusal</em>, you’ll trace when a safeguard takes effect and whose choices it protects.",
+   "Editing the transcript gives the member some control over what others read. By then, the assistant has already processed their contribution. In <em>AI risk mitigation, responsible use, and legitimate refusal</em>, you’ll explore how to make refusal possible before processing begins.",
+   "Switching off the assistant lets the member participate without having their words processed by AI. The group can keep a record by taking notes and honour the choice by keeping those notes out of the assistant later.",
+   "Start with the moment the member speaks. Is the assistant already listening? In <em>AI risk mitigation, responsible use, and legitimate refusal</em>, you’ll practise identifying when people need to be able to decline AI processing while still taking part."
   ]
  },
  {
   "number": 17,
   "topic": "AI governance, law, and policy",
-  "title": "Who can change the decision?",
+  "title": "Who is responsible for the AI?",
   "key": 1,
-  "stem": "A fellowship board rejects an application after an AI transcript check flags a missing research methods course. The applicant believes a course on their transcript meets the requirement. Board rules allow ten working days to challenge a factual error. Which arrangement lets the applicant exercise that right?",
+  "stem": "Your university has approved a commercial generative AI tool for use by students and staff. The university has reviewed the provider’s privacy and security arrangements and negotiated an institutional agreement. A colleague suggests that, because the university has approved the tool, you can confidently use it for any academic or professional task involving university work. How would you respond?",
   "choices": [
-   "The vendor publishes its validation results and accepts reports of incorrect flags for the next model update.",
-   "The board explains the flag and accepts transcript evidence within ten working days. A designated reviewer can change the decision.",
-   "An independent auditor receives the model documentation and can publish an annual finding about the board’s reliance on vendor flags.",
+   "The provider is responsible for ensuring that the tool complies with applicable laws and regulations, so users can generally rely on its safeguards.",
+   "Institutional approval addresses some risks, but individual users still need to determine whether a particular use is permitted under relevant policies, professional obligations and agreements.",
+   "The university assumes responsibility for uses of the tool within its community, provided users access it through their institutional accounts.",
    "I’m not sure."
   ],
   "feedback": [
-   "The vendor’s testing results and error reports can help improve future transcript checks. The fellowship board made this decision. In this elective, you’ll practise identifying who can explain a decision and who has authority to reconsider it.",
-   "The applicant can see which requirement the board says they missed, submit the transcript within the appeal period, and reach a reviewer who can change the decision if the evidence warrants it. Those steps make the board’s challenge process usable.",
-   "An independent audit can reveal patterns in how the board relies on the tool. An annual finding leaves the applicant’s ten-day challenge window unaddressed. This elective explores what different forms of oversight can accomplish and what an individual needs to seek a remedy.",
-   "Start with the board’s ten-day rule. Ask what the applicant needs to know, how they can submit the transcript, and who can reconsider the decision. This elective helps you trace who can act when an AI-assisted decision is challenged."
+   "The provider’s safeguards matter. The provider may have no way to know what you promised a research participant. In <em>AI governance, law, and policy</em>, you’ll explore which decisions remain yours when a provider supplies the technology.",
+   "You distinguished approval of a tool from permission to use it for a particular task. For example, before uploading interview notes, you’d need to check what participants agreed to and which university rules apply.",
+   "An institutional account may give you protections the university negotiated. Signing in still leaves open which tasks the agreement covers. In <em>AI governance, law, and policy</em>, you’ll examine how the university’s responsibilities and your own fit together.",
+   "Consider using the same approved tool to draft a public announcement and to summarize confidential interviews. Whose permission might you need in each case? In <em>AI governance, law, and policy</em>, you’ll learn where to look for the rules that apply."
   ]
  }
 ];
