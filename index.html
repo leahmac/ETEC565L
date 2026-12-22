@@ -379,7 +379,15 @@ function recap(i,review=false){
 }
 function showRoute(){
   const unused=ids.filter(i=>!route.has(i));
-  view('<h2>Your six electives</h2><button id="review">Back to questions</button>'+[...route].map(([i,why])=>'<section class="record"><h3>'+name(i)+'</h3><p>'+why+' · '+status(i)+'</p>'+(missed(i)?'<p>'+feedback(i)+'</p>':'')+'<details><summary>Swap this elective</summary><fieldset class="replacements"><legend>Replacement for '+name(i)+'</legend>'+unused.map(j=>'<label><input type="radio" name="replace'+i+'" value="'+j+'"> '+name(j)+'</label>').join('')+'</fieldset><button data-swap="'+i+'" disabled>Apply swap</button></details></section>').join('')+'<h2>Your answer recap</h2>'+ids.map(i=>recap(i)).join('')+'<button id="reset">Retake the self-check</button>');
+  view('<h2>Your six electives</h2><button id="review">Back to questions</button>'+[...route].map(([i,why])=>'<section class="record"><h3>'+name(i)+'</h3><p>'+why+' · '+status(i)+'</p>'+(missed(i)?'<p>'+feedback(i)+'</p>':'')+'<details><summary>Swap this elective</summary><fieldset class="replacements"><legend>Replacement for '+name(i)+'</legend>'+unused.map(j=>'<label><input type="radio" name="replace'+i+'" value="'+j+'"> '+name(j)+'</label>').join('')+'</fieldset><button data-swap="'+i+'" disabled>Apply swap</button></details></section>').join('')+'<section class="note"><h2>Review your learning objectives</h2><p>Continue with these six electives. You can change your choices as you explore the learning objectives.</p><button id="continue">Continue to the learning objectives self-check →</button><button class="secondary" id="copyRoute">Copy my personalized link</button><p><small>The link includes only your six choices. Anyone with the link can see them. Your answers and feedback stay here.</small></p><p role="status" id="copyStatus"></p><input hidden readonly id="manual" aria-label="Your personalized link" style="width:100%;height:44px;font:inherit"></section><h2>Your answer recap</h2>'+ids.map(i=>recap(i)).join('')+'<button id="reset">Retake the Route Finder</button>');
+  const target=new URL('self-check.html',location.href);
+  target.hash='route='+[...route.keys()].map(i=>items[i].number).join(',');
+  get('continue').onclick=()=>location.assign(target.href);
+  get('copyRoute').onclick=async()=>{
+    const result=get('copyStatus'),manual=get('manual');
+    try{await navigator.clipboard.writeText(target.href);result.textContent='Link copied. Save it to return to these six choices.'}
+    catch{manual.value=target.href;manual.hidden=false;manual.focus();manual.select();result.textContent='Copy the selected link below.'}
+  };
   for(const button of panel.querySelectorAll('[data-swap]')){
     const group=button.previousElementSibling;
     group.onchange=()=>{button.disabled=false};
