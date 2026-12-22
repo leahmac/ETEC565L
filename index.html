@@ -35,6 +35,15 @@ button:not(:disabled):hover{text-decoration:underline;text-underline-offset:3px}
  #status.counter{font-size:.96rem}
 }
 em{font-style:italic}.replacements legend{margin-bottom:4px}.replacements label{display:flex;align-items:baseline;gap:5px}.replacements input{flex-shrink:0}.replacements em{min-width:0}
+
+.identified{--accent:#368573;--ink:#205B48}
+.explore{--accent:#C68A48;--ink:#854510}
+.unsure{--accent:#27717A;--ink:#1D5662}
+.note[class*=" "]{border-left-color:var(--accent,#27717A)}
+.outcome{display:inline-block;font-weight:650;color:var(--ink);max-width:100%}
+.outcome span{font-weight:800;color:var(--accent);font-size:1.14em}
+.note .outcome{font-size:1.1em}
+.note p:last-child{margin-bottom:0}
 </style><main><header><h1>Find your AI literacy route</h1><p>Try 15 scenarios, then choose six electives. You’ll also complete three required modules, <em>Understanding AI literacy</em>, <em>Applied ethics for AI users</em> and <em>Capstone</em>. This private, ungraded check runs in this tab. Refreshing clears your answers.</p></header><p role="status" aria-atomic="true" id="status"></p><section id="panel"></section><script>
 const items=[
  {
@@ -116,20 +125,20 @@ const items=[
  {
   "number": 6,
   "topic": "AI and society: Data, bias, and fairness",
-  "title": "Who gets research support?",
+  "title": "Why is the recommendation changing?",
   "key": 1,
-  "stem": "A research centre uses AI to allocate consultations. It promises eligible applicants a similar chance of an offer across programs. Two programs have the same offer rate overall. Staff check eligibility and find that 4 of 8 eligible applicants received offers in one program and 3 of 4 in the other. What should the centre report?",
+  "stem": "A music streaming service uses AI to recommend new artists. It learns from listening histories and is retrained every month using subscribers’ recent listening activity. Over time, the service recommends fewer independent artists. The developers find that independent artists are also receiving fewer plays. They conclude that the system is becoming better at identifying what listeners actually prefer. What might the developers be overlooking?",
   "choices": [
-   "The centre met its promise because the same percentage of all applicants received offers in each program.",
-   "The equal overall rates hide a gap among eligible applicants. Their offer rates were 50% and 75%.",
-   "Eligible applicants did better in the first program because four received offers there, compared with three in the second.",
+   "The model may need a longer history of listening activity to distinguish lasting preferences from temporary trends.",
+   "The model’s earlier recommendations may have influenced what people listened to, shaping the data used to retrain it.",
+   "The model may be relying too heavily on play counts when listening duration would provide a better indication of enjoyment.",
    "I’m not sure."
   ],
   "feedback": [
-   "The overall rates tell you how often applicants received offers across each program. To assess the centre’s promise, look specifically at applicants who qualified. In this elective, you’ll see how those two fairness measures can give different answers.",
-   "You compared offer rates among eligible applicants, the group covered by the centre’s promise. The gap in these applications gives the centre a reason to investigate how offers were made, including how the rankings were produced and how staff used them.",
-   "Four and three tell you how many eligible applicants received offers. The first program also had twice as many eligible applicants. Divide the offers by the number eligible in each program to compare how often eligible applicants received an offer. This elective helps you decide which comparisons reveal unequal access.",
-   "Start with the wording of the promise. It concerns applicants who qualify. In each program, ask how many eligible applicants got an offer out of everyone who qualified. This elective gives you practice choosing a fairness measure that fits the decision."
+   "A longer listening history could help distinguish a passing trend from a lasting preference. But earlier recommendations may also have shaped those older records. In <em>AI and society: Data, bias, and fairness</em>, you’ll trace how a system’s decisions can influence its future training data.",
+   "You spotted a feedback loop. When the service recommends independent artists less often, listeners have fewer chances to discover them. Fewer plays can then lead to even fewer recommendations after retraining. The decline alone can’t tell us whether listeners’ preferences changed.",
+   "Listening time might tell you more about enjoyment once a song starts. It tells you little about artists listeners never encounter. In <em>AI and society: Data, bias, and fairness</em>, you’ll explore how a recommendation system can shape whose work appears in its training data.",
+   "Imagine a musician disappears from your recommendations this month. How might that affect your listening history and what the model learns next month? In <em>AI and society: Data, bias, and fairness</em>, you’ll follow that cycle to see how a small difference in exposure can grow."
   ]
  },
  {
@@ -328,6 +337,8 @@ const letters='ABCD', ids=items.map((_,i)=>i), answers=[], interests=new Set(), 
 const name=i=>'<em>'+items[i].topic+'</em>';
 const missed=i=>answers[i]!==items[i].key;
 const status=i=>answers[i]==null?'Not answered':answers[i]===3?'A place to start':missed(i)?'Worth exploring further':'You identified the key issue';
+const outcome=i=>answers[i]===3?'unsure':missed(i)?'explore':'identified';
+const tag=i=>'<span class="outcome '+outcome(i)+'"><span aria-hidden="true">'+(answers[i]===3?'○':missed(i)?'◇':'✓')+'</span> '+status(i)+'</span>';
 const feedback=i=>items[i].feedback[answers[i]];
 const response=i=>letters[answers[i]]+'. '+items[i].choices[answers[i]];
 const get=id=>document.getElementById(id);
@@ -338,7 +349,7 @@ function view(body,first=false,initialLoad=false){
 }
 function question(i,initialLoad=false){
   const q=items[i];
-  view((i===0?'<p>Some topics may be familiar and others entirely new. Choose what makes sense to you now. If you’re unsure, choose “I’m not sure.” That helps you find topics to explore. There’s no score, and you can change any recommendation.</p>':'')+'<small>Question '+(i+1)+' of '+items.length+' · '+name(i)+'</small><progress aria-label="Question number" value="'+(i+1)+'" max="'+items.length+'"></progress><h2>'+q.title+'</h2><fieldset><legend>'+q.stem+'</legend>'+q.choices.map((s,j)=>'<label><input type="radio" name="answer" value="'+j+'"'+(answers[i]===j?' checked':'')+'> '+letters[j]+'. '+s+'</label>').join('')+'</fieldset><button id="check"'+(answers[i]==null?' disabled':'')+'>See feedback</button><div id="feedback"></div>'+(i?'<button class="secondary" id="previous">Previous question</button>':''),i===0,initialLoad);
+  view((i===0?'<p>Choose what makes sense to you now. If you’re unsure, choose “I’m not sure.” There’s no score, and one response can’t establish how much you know about a topic. Your route is a starting point. You can change your elective choices as you progress through the course, discover new interests or reconsider what you’d like to learn.</p>':'')+'<small>Question '+(i+1)+' of '+items.length+' · '+name(i)+'</small><progress aria-label="Question number" value="'+(i+1)+'" max="'+items.length+'"></progress><h2>'+q.title+'</h2><fieldset><legend>'+q.stem+'</legend>'+q.choices.map((s,j)=>'<label><input type="radio" name="answer" value="'+j+'"'+(answers[i]===j?' checked':'')+'> '+letters[j]+'. '+s+'</label>').join('')+'</fieldset><button id="check"'+(answers[i]==null?' disabled':'')+'>See feedback</button><div id="feedback"></div>'+(i?'<button class="secondary" id="previous">Previous question</button>':''),i===0,initialLoad);
   if(i)get('previous').onclick=()=>question(i-1);
   panel.querySelector('fieldset').onchange=()=>{
     answers[i]=Number(panel.querySelector(':checked').value);
@@ -347,12 +358,12 @@ function question(i,initialLoad=false){
   get('check').onclick=()=>{
     answers[i]=Number(panel.querySelector(':checked').value);
     panel.querySelector('fieldset').disabled=true;get('check').hidden=true;
-    const box=get('feedback');box.innerHTML='<div class="note"><strong>Best supported · '+letters[q.key]+'. '+q.choices[q.key]+'</strong><p>'+feedback(i)+'</p></div><button id="next">'+(i+1===items.length?'Choose electives':'Next question')+'</button>';
+    const box=get('feedback');box.innerHTML='<div class="note '+outcome(i)+'">'+tag(i)+'<p>You chose '+letters[answers[i]]+'.</p><strong>Best-supported response · '+letters[q.key]+'. '+q.choices[q.key]+'</strong><p>'+feedback(i)+'</p></div><button id="next">'+(i+1===items.length?'Choose electives':'Next question')+'</button>';
     box.tabIndex=-1;box.focus();get('next').onclick=()=>i+1===items.length?interestPage():question(i+1);
   };
 }
 function interestPage(){
-  view('<h2>Keep up to two electives for interest</h2><button class="secondary" id="lastQuestion">Back to the last question</button><p>These picks have a place in your route regardless of your answer. Next you’ll choose among recommendations based on the scenarios.</p><p>Each label describes your response to one scenario. “You identified the key issue” highlights what you noticed. “Worth exploring further” points to something you may have overlooked. “A place to start” follows an “I’m not sure” response.</p>'+ids.map(i=>'<label><input type="checkbox" value="'+i+'" '+(interests.has(i)?'checked':'')+'> '+name(i)+' · '+status(i)+'</label>').join('')+'<button id="choose">See my recommendations</button>');
+  view('<h2>Keep up to two electives for interest</h2><button class="secondary" id="lastQuestion">Back to the last question</button><p>These picks have a place in your route regardless of your answer. Next you’ll choose among recommendations based on the scenarios.</p><p>Each label describes your response to one scenario. “You identified the key issue” highlights what you noticed. “Worth exploring further” points to something you may have overlooked. “A place to start” follows an “I’m not sure” response.</p>'+ids.map(i=>'<label><input type="checkbox" value="'+i+'" '+(interests.has(i)?'checked':'')+'> '+name(i)+' · '+tag(i)+'</label>').join('')+'<button id="choose">See my recommendations</button>');
   statusLine.classList.add('counter');
   const boxes=[...panel.querySelectorAll('input')];
   function update(){for(const el of boxes)el.disabled=!el.checked&&interests.size>=2;statusLine.textContent=interests.size+' of 2 interest picks kept.'}
@@ -365,7 +376,7 @@ function selection(){
   route.clear();for(const i of interests)route.set(i,'Kept for interest');
   const rest=ids.filter(i=>!interests.has(i)),recommended=rest.filter(missed),open=6-route.size;
   if(recommended.length<=open)for(const i of recommended)route.set(i,reason(i));
-  function option(i){return '<label><input type="checkbox" value="'+i+'" '+(route.has(i)?'checked':'')+'> <strong>'+name(i)+'</strong><br>'+status(i)+(missed(i)?' · '+feedback(i):'')+'</label>'}
+  function option(i){return '<label><input type="checkbox" value="'+i+'" '+(route.has(i)?'checked':'')+'> <strong>'+name(i)+'</strong><br>'+tag(i)+(missed(i)?' · '+feedback(i):'')+'</label>'}
   view('<h2>Choose your six electives</h2>'+(interests.size?'<h3>Kept for interest</h3><ul>'+[...interests].map(i=>'<li>'+name(i)+(missed(i)?'<p>'+feedback(i)+'</p>':'')+'</li>').join('')+'</ul>':'')+'<button id="back">Change interest picks</button><h3>Recommended from your answers</h3><p>'+(recommended.length>open?'There are more suggestions than open places. Choose the ones you most want to explore.':recommended.length?'Suggestions that fit are checked. You can uncheck any of them.':'Your remaining answers matched the best-supported choices. Fill the open places with topics you want to explore.')+'</p>'+recommended.map(option).join('')+(rest.some(i=>!missed(i))?'<h3>Other electives you can choose</h3>'+rest.filter(i=>!missed(i)).map(option).join(''):'')+'<button id="build">View my six electives</button>');
   statusLine.classList.add('counter');
   const boxes=[...panel.querySelectorAll('input')];
@@ -375,11 +386,11 @@ function selection(){
 }
 function recap(i,review=false){
   const q=items[i];
-  return '<section class="record"><h3>'+name(i)+' · '+status(i)+'</h3><p>Your response: '+response(i)+'</p><details '+(review?'open':'')+'><summary>Question and feedback</summary><p>'+q.stem+'</p><p><strong>Best supported · '+letters[q.key]+'. '+q.choices[q.key]+'</strong></p><p>'+feedback(i)+'</p></details></section>';
+  return '<section class="record"><h3>'+name(i)+' · '+tag(i)+'</h3><p>Your response: '+response(i)+'</p><details '+(review?'open':'')+'><summary>Question and feedback</summary><p>'+q.stem+'</p><p><strong>Best-supported response · '+letters[q.key]+'. '+q.choices[q.key]+'</strong></p><p>'+feedback(i)+'</p></details></section>';
 }
 function showRoute(){
   const unused=ids.filter(i=>!route.has(i));
-  view('<h2>Your six electives</h2><button id="review">Back to questions</button>'+[...route].map(([i,why])=>'<section class="record"><h3>'+name(i)+'</h3><p>'+why+' · '+status(i)+'</p>'+(missed(i)?'<p>'+feedback(i)+'</p>':'')+'<details><summary>Swap this elective</summary><fieldset class="replacements"><legend>Replacement for '+name(i)+'</legend>'+unused.map(j=>'<label><input type="radio" name="replace'+i+'" value="'+j+'"> '+name(j)+'</label>').join('')+'</fieldset><button data-swap="'+i+'" disabled>Apply swap</button></details></section>').join('')+'<section class="note"><h2>Review your learning objectives</h2><p>Continue with these six electives. You can change your choices as you explore the learning objectives.</p><button id="continue">Continue to the learning objectives self-check →</button><button class="secondary" id="copyRoute">Copy my personalized link</button><p><small>The link includes only your six choices. Anyone with the link can see them. Your answers and feedback stay here.</small></p><p role="status" id="copyStatus"></p><input hidden readonly id="manual" aria-label="Your personalized link" style="width:100%;height:44px;font:inherit"></section><h2>Your answer recap</h2>'+ids.map(i=>recap(i)).join('')+'<button id="reset">Retake the Route Finder</button>');
+  view('<h2>Your six electives</h2><p><strong>Your route is flexible.</strong> Save a copy of these suggestions for your learning plan. You can change your choices as you work through the course.</p><button id="review">Back to questions</button>'+[...route].map(([i,why])=>'<section class="record"><h3>'+name(i)+'</h3><p>'+why+' · '+tag(i)+'</p>'+(missed(i)?'<p>'+feedback(i)+'</p>':'')+'<details><summary>Swap this elective</summary><fieldset class="replacements"><legend>Replacement for '+name(i)+'</legend>'+unused.map(j=>'<label><input type="radio" name="replace'+i+'" value="'+j+'"> '+name(j)+'</label>').join('')+'</fieldset><button data-swap="'+i+'" disabled>Apply swap</button></details></section>').join('')+'<section class="note"><h2>Review your learning objectives</h2><p>Continue with these six electives. You can change your choices as you explore the learning objectives.</p><button id="continue">Continue to the learning objectives self-check →</button><button class="secondary" id="copyRoute">Copy my personalized link</button><p><small>The link includes only your six choices. Anyone with the link can see them. Your answers and feedback stay here.</small></p><p role="status" id="copyStatus"></p><input hidden readonly id="manual" aria-label="Your personalized link" style="width:100%;height:44px;font:inherit"></section><h2>Your answer recap</h2>'+ids.map(i=>recap(i)).join('')+'<button id="reset">Retake the Route Finder</button>');
   const target=new URL('self-check.html',location.href);
   target.hash='route='+[...route.keys()].map(i=>items[i].number).join(',');
   get('continue').onclick=()=>location.assign(target.href);
