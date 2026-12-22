@@ -87,39 +87,39 @@ const items=[
  {
   "number": 4,
   "topic": "AI capabilities, tools and agents",
-  "title": "What can the tool tell you about a figure?",
+  "title": "Same model, different capabilities?",
   "key": 2,
-  "stem": "An AI assistant accurately describes a graph in a journal club demo. Can it also judge whether the graph supports the authors’ conclusion? You have several papers and can give it each graph, the methods and the conclusion. How should you check both skills?",
+  "stem": "Two colleagues use AI applications powered by the same underlying language model. They upload the same spreadsheet and ask the same question about patterns in the data. One application produces a detailed statistical analysis and several graphs. The other explains how to conduct the analysis but says it cannot perform it. You’re deciding which application to use for your own project. What would you investigate first?",
   "choices": [
-   "Choose papers from different disciplines and check how accurately the assistant describes the trends in each graph.",
-   "Ask the assistant to draw its own conclusions and check how closely they match the authors’ conclusions.",
-   "Check each description for accuracy, then separately assess the assistant’s reasoning about whether the graph supports the conclusion.",
+   "Whether the two applications use different default instructions that encourage more cautious or more ambitious responses.",
+   "Whether the spreadsheet is described clearly enough in the prompt for the model to identify the appropriate analytical methods.",
+   "Whether each application gives the model access to tools for reading spreadsheets, executing code and generating graphs.",
    "I’m not sure."
   ],
   "feedback": [
-   "Testing figures from several disciplines helps you see whether the tool describes trends accurately across fields. You’d also need evidence that it can judge what those trends support. This elective looks at why AI performance can vary across closely related tasks.",
-   "Agreement tells you whether the assistant reaches the same conclusion as the authors. The group still needs to judge whether the figure and methods support that conclusion. In this elective, you’ll practise asking what a test actually measures.",
-   "Checking each task separately lets you see whether the tool can both describe the figure and judge what the evidence supports. The methods help you make that second judgement. This kind of comparison can reveal the uneven performance explored in the elective.",
-   "Start with one paper. First ask what the figure shows. Then use the methods to ask how far the evidence supports the authors’ conclusion. In this elective, you’ll learn how to check an AI tool’s performance on each kind of task."
+   "Default instructions can affect how readily an assistant attempts a task. A more confident reply still leaves you wondering whether it actually ran the analysis. In <em>AI capabilities, tools and agents</em>, you’ll explore how to check which tools an application can use.",
+   "A clearer prompt can help the model choose an appropriate method. The second assistant already explains how to do the analysis. What would it need to carry out those steps? In <em>AI capabilities, tools and agents</em>, you’ll explore what the application adds to the model.",
+   "You distinguished the language model from the tools available to it. Two applications can use the same model and give it different ways to work with files. Once you know which tools are available, check whether the application actually used them and whether the results hold up.",
+   "Imagine the assistant suggests calculating an average. What would it need to read the values in your spreadsheet and calculate that average for you? In <em>AI capabilities, tools and agents</em>, you’ll explore how tools and permissions shape what an assistant can do."
   ]
  },
  {
   "number": 5,
   "topic": "AI and the environment: Impacts, evidence, and choices",
-  "title": "Did switching models save electricity?",
+  "title": "Does one prompt mean one AI request?",
   "key": 0,
-  "stem": "A writing group switches to an AI model that uses half as much electricity per draft in a comparable test. The group now generates three times as many drafts for the same number of abstracts. What can it say about the environmental impact of the switch?",
+  "stem": "You’re experimenting with two ways of using AI to prepare a background briefing on a topic in your field. With the first tool, you ask five separate questions and combine the responses yourself. With the second, you enter a single prompt. Its “deep research” feature searches for sources, reads documents, compares findings and produces a report. A colleague suggests that the second approach must use less electricity because you only entered one prompt. How would you respond?",
   "choices": [
-   "At those rates, the group used more electricity overall. The wider environmental impact remains unclear.",
-   "The group saved electricity because the old model would have used twice as much for that many drafts.",
-   "The group’s greenhouse gas emissions rose in the same proportion as its total electricity use.",
+   "A single prompt can initiate many model operations. We’d need to compare the computation involved in completing each briefing.",
+   "The second approach probably uses less electricity because the model processes your instructions only once, avoiding repeated requests.",
+   "The two approaches probably use similar amounts of electricity if they use the same underlying model and produce reports of similar length.",
    "I’m not sure."
   ],
   "feedback": [
-   "At the measured rates, half the electricity per draft multiplied by three times as many drafts gives one and a half times the original total. That estimate covers the electricity used to generate drafts. Wider impacts, including water use and hardware manufacturing, would need their own evidence.",
-   "Your comparison shows that the new model uses less electricity for the same number of drafts. The group actually generated fewer drafts with the old model. In this elective, you’ll practise choosing a baseline that matches the claim you want to make.",
-   "The figures support an estimate of electricity use. Converting that estimate to greenhouse gas emissions also requires knowing how much was emitted to supply the electricity used by each model. This elective explores why the electricity source matters.",
-   "Start with two figures: electricity per draft and the number of drafts. Multiply them for each workflow to estimate the total. In this elective, you’ll practise checking what a figure counts and what evidence you’d need to make a broader environmental claim."
+   "You looked beyond the number of prompts. A single request can trigger repeated searches and several calls to a model. Comparing the work behind each completed briefing is a useful first step. Estimating electricity use also depends on how efficiently the hardware performs that work.",
+   "Entering your instructions once saves you some effort. The tool may still call a model repeatedly as it searches, reads and revises. In <em>AI and the environment: Impacts, evidence, and choices</em>, you’ll examine what an electricity estimate per prompt actually covers.",
+   "The model and the length of the final report are useful clues. They leave out how much material each tool processed and how many intermediate responses it generated. In <em>AI and the environment: Impacts, evidence, and choices</em>, you’ll explore how to compare the work behind similar outputs.",
+   "Follow the single prompt from the first search to the finished report. At which steps might the tool call the model again? In <em>AI and the environment: Impacts, evidence, and choices</em>, you’ll learn what to count when comparing the electricity used by two ways of completing a task."
   ]
  },
  {
