@@ -86,7 +86,7 @@ dialog::backdrop{background:#123B5077}
 @media(max-width:680px){#tabs{display:grid;grid-template-columns:1fr 1fr}#tabs button:last-child:nth-child(odd){grid-column:1/-1}}
 </style><main>
 <header><h1>Explore the learning objectives and plan your route</h1>
-<div id="intro"><p>Start with any of the 15 electives below. Open a card to compare its learning objectives with what you can already demonstrate and what you’d like to learn.</p></div>
+<details id="importList"><summary style="cursor:pointer;color:#1d5662;padding:10px 0">Enter a shortlist code</summary><p>If your shortlist is missing, paste the code from page 01.07. You can also explore all 15 electives without a code.</p><label for="routeCode">Shortlist code</label> <input type="text" id="routeCode" maxlength="90" style="max-width:100%;font:inherit;padding:6px"> <button id="applyCode">Use my shortlist</button><p id="codeError" role="alert"></p></details><div id="intro"><p>Start with any of the 15 electives below. Open a card to compare its learning objectives with what you can already demonstrate and what you’d like to learn.</p></div>
 <p>Use <strong>Consider</strong> for as many electives as you like. Use <strong>Set aside</strong> for those you want to leave for now. When you’re ready, use <strong>Choose</strong> to select six for your provisional learning plan. You can change your mind at any time.</p><p><small>This self-check is private and ungraded. Ratings and notes are optional. Save a summary before leaving or refreshing this page.</small></p>
 <details><summary>How to use this self-check</summary><div class="note"><p>You can choose any combination of six electives from the four clusters alongside <em>Understanding AI literacy</em>, <em>Applied ethics for AI users</em> and <em>Capstone</em>.</p>
 <p>Consider what you can already demonstrate and what matters in your field. What example could you give? Rate only the objectives that interest you. Your ratings and notes are optional. There’s no score.</p>
@@ -140,22 +140,35 @@ function save(){let a=document.createElement('a');a.href=URL.createObjectURL(new
 el('review').onclick=()=>{el('title').textContent=pick().length===6?'My provisional route':'My draft · '+pick().length+' of 6 chosen';el('paper').textContent=summary();el('modal').showModal()};el('close').onclick=()=>el('modal').close();el('download').onclick=el('save').onclick=save;
 el('print').onclick=()=>{el('modal').close();window.print()};onbeforeprint=()=>el('report').textContent=summary();
 el('query').oninput=el('cluster').onchange=update;el('clear').onclick=resetFilters;
-el('reset').onclick=()=>{el('question').textContent='Clear this self-check?';el('why').textContent='This removes all selections, ratings and notes from this tab.';el('ok').hidden=false;el('ask').showModal()};el('cancel').onclick=()=>el('ask').close();el('ok').onclick=()=>{el('ask').close();model.forEach(m=>{m.state=-1;m.note='';m.card.firstChild.open=false;m.card.querySelectorAll('textarea,select').forEach(x=>x.value='');m.goals.forEach(o=>o.a=o.r='');progress(m)});el('intro').innerHTML=initialIntro;original.clear();if(el('original'))el('original').remove();
+el('reset').onclick=()=>{el('question').textContent='Clear this self-check?';el('why').textContent='This removes all selections, ratings and notes from this tab.';el('ok').hidden=false;el('ask').showModal()};el('cancel').onclick=()=>el('ask').close();el('ok').onclick=()=>{el('ask').close();model.forEach(m=>{m.state=-1;m.note='';m.card.firstChild.open=false;m.card.querySelectorAll('textarea,select').forEach(x=>x.value='');m.goals.forEach(o=>o.a=o.r='');progress(m)});el('intro').innerHTML=initialIntro;original.clear();el('routeCode').value='';el('codeError').textContent='';try{sessionStorage.removeItem('etec565l.shortlist.v1')}catch{}if(el('original'))el('original').remove();
 try{history.replaceState(null,'',location.pathname+location.search)}catch{location.hash=''}
 resetFilters()};
 
-const fragment=location.hash.slice(1);
+function loadList(fragment){
 if(/^(shortlist|browse|route)=/.test(fragment)){
   const mode=fragment.split('=')[0];
   const nums=fragment.slice(mode.length+1).split(',');
   const ids=nums.map(v=>data.findIndex(row=>String(row[0])===v));
   if(ids.length<=model.length && new Set(ids).size===ids.length && !ids.includes(-1) && (mode!=='route'||ids.length===6)){
-    ids.forEach(i=>{model[i].state=1;original.add(i)});
+    original.clear();el('original')?.remove();
+    ids.forEach(i=>{if(model[i].state<0)model[i].state=1;original.add(i)});
+    el('query').value=el('cluster').value='';
+    el('codeError').textContent='';el('importList').open=false;
     const b=document.createElement('button');b.id='original';b.textContent='My shortlist ('+ids.length+')';
     b.onclick=()=>{filter=3;el('query').value=el('cluster').value='';update()};el('tabs').append(b);
     filter=mode==='browse'?-1:3;
     el('intro').innerHTML='<p><strong>You brought '+ids.length+(ids.length===1?' elective':' electives')+' from the Route Finder.</strong> '+(ids.length===1?'It starts':'They start')+' as <strong>Considering</strong>. Open a card to compare the learning objectives with what you can already demonstrate and what you’d like to learn.</p><p><strong>My shortlist</strong> shows the original group as you make decisions. Select <strong>All electives</strong> to explore all 15.</p>';
-  }else el('intro').insertAdjacentHTML('afterbegin','<p class="note">We couldn’t read this shortlist. Explore all 15 electives below or copy a fresh link from the Route Finder.</p>');
+    update();return true;
+  }
 }
+el('importList').open=true;
+el('codeError').textContent='Check the code against the one on page 01.07. You can also browse all 15 electives below.';
+return false;
+}
+el('applyCode').onclick=()=>{const code=el('routeCode').value.replace(/\s/g,'');if(loadList('shortlist='+code)){try{sessionStorage.setItem('etec565l.shortlist.v1',code)}catch{}el('original').focus()}};
+let savedList='';
+try{savedList=sessionStorage.getItem('etec565l.shortlist.v1')||''}catch{}
+if(location.hash.length>1)loadList(location.hash.slice(1));
+else if(savedList)loadList('shortlist='+savedList);
 update()
 </script></html>
