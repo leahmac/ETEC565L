@@ -1,0 +1,49 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>16.13 What would make the proposal acceptable?</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.45 system-ui,sans-serif;color:#17252b;margin:20px auto;padding:0 14px;max-width:1050px}body.embed{margin:0;padding:0;max-width:none}.embed header{display:none}h1,h2{color:#155665;font-size:21px;margin:0 0 8px}p{margin:0 0 12px}button,label{cursor:pointer}button{font:inherit;font-weight:600;border:1px solid #648891;color:#184e5b;background:white;padding:9px 13px;border-radius:5px}nav,footer{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}button[aria-pressed=true]{color:white;background:#155665}button:hover,label:hover{box-shadow:inset 0 0 0 1px #155665}:focus-visible{outline:3px solid #a04903;outline-offset:2px}main{display:grid;grid-template-columns:1.15fr 1fr;align-items:start;gap:18px}label{display:flex;align-items:start;gap:10px;padding:9px 11px;border-bottom:1px solid #c4d6da}label:has(:checked){background:#d8eee8}input{width:18px;height:18px;flex:none;margin:3px 0 0;accent-color:#155665}aside{background:#eff5f6;border-left:4px solid #236375;padding:16px;position:sticky;top:3px}aside h2{font-size:18px}aside button,footer button{font-size:15px}footer{margin-top:14px;align-items:center}small{color:#405767}#status{font-size:14px}#manual{width:100%;height:125px}#pager{display:flex;align-items:center;flex-wrap:wrap;gap:8px}@media(max-width:620px){main{display:flex;flex-direction:column}aside{position:static;width:100%}nav button{flex:1}label{padding:8px}}
+</style></head><body><script>if(self!==top)document.body.className='embed'</script>
+<header><h1>What would make the proposal acceptable?</h1><p>A university is considering using academic records and online course activity to flag students for advising. Staff already struggle to respond to requests. Which safeguards or alternatives would improve access to support?</p></header>
+<nav aria-label="Explore options"><button id="s">Pilot safeguards</button><button id="a">Alternatives to the pilot</button></nav>
+<p id="hint"></p>
+<main><div id="items"></div><aside aria-live="polite"><h2 id="topic"></h2><p id="prompt"></p><p id="test"></p><div id="pager"><button id="prev">Previous</button><span id="number"></span><button id="next">Next</button></div></aside></main>
+<footer><button id="copy">Copy choices and questions</button><button id="reset">Clear choices</button><span role="status" id="status"></span></footer>
+<textarea id="manual" aria-label="Selected choices and questions to copy" readonly hidden></textarea>
+<small>Private practice. Both lists keep your selections until you reload or close this page. Nothing is submitted.</small>
+<script>
+const groups=[
+[['Explain how student data will be used','A student downloads readings to study offline. A low activity count may give a misleading impression.','How could the student find out which records informed a flag and correct the impression?'],
+['Allow students to decline participation','A student declines monitoring but still wants early support.','How could they request help? How would you check whether opting out affected waiting times?'],
+['Protect time for advisers to check each flag','The team has no extra staff. An hour spent checking flags could replace an hour of appointments.','What work could move, and how would the team know whether the change delayed support?'],
+['Let students challenge errors','A student discovers that an old course withdrawal counted against them.','Who can correct the record and check that the correction affects future recommendations?'],
+['Protect appointments for direct requests','Students who ask for help may compete for appointments with those flagged by the system.','What pattern in waiting times would suggest that one route was crowding out the other?'],
+['Compare access across student groups','An overall average can conceal differences between programs or schedules.','Which groups would you compare, and how would you protect privacy when groups are small?'],
+['Give someone authority to pause the pilot','A concern raised on Monday might reach the oversight committee only next month.','Who could stop new flags today? What evidence would prompt them to act?'],
+['Test an alternative alongside the pilot','Extra outreach could improve access even without a prediction system.','How could you compare the two approaches with similar staffing and appointment capacity?']],
+[['Extend evening appointments','Moving hours into the evening may reduce daytime availability.','Whose waiting times would you compare before and after the change?'],
+['Add advising staff','Additional appointments may still go to students who already know how to ask for help.','What evidence would show whether students previously missing out were reached?'],
+['Offer every student an early check-in','An invitation to everyone could generate more requests than the team can handle.','Who would respond, and how soon could a student actually meet an adviser?'],
+['Simplify self-referral','A clearer booking process can help students who know they need support. Others may be unsure when to seek it.','How would the university learn why some students never request an appointment?']]];
+const $=id=>document.getElementById(id),chosen=new Set(),get=k=>groups[+k[0]][+k[2]];
+let mode=0,active;
+function show(k){
+ active=k;let keys=[...chosen],item=k?get(k):['What would need to happen in practice?','Select a safeguard or alternative to see a question about how it would work.','You can explore both lists and revisit your selections.'];
+ ['topic','prompt','test'].forEach((id,i)=>$(id).textContent=item[i]);
+ $('pager').style.display=keys.length>1&&k?'flex':'none';$('number').textContent=(keys.indexOf(k)+1)+' of '+keys.length;
+ $('copy').disabled=$('reset').disabled=!keys.length;
+ $('status').textContent=keys.length+' selected across both lists';
+ $('manual').hidden=true;
+}
+function draw(m){
+ mode=m;['s','a'].forEach((id,i)=>$(id).setAttribute('aria-pressed',i===m));
+ $('hint').textContent=m?'Which changes could improve access without using AI to flag students?':'Which conditions would matter most before a pilot could proceed?';
+ $('items').replaceChildren();
+ groups[m].forEach(([name],i)=>{let k=m+':'+i,l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=chosen.has(k);c.onchange=()=>{if(c.checked)chosen.add(k);else chosen.delete(k);show(c.checked?k:[...chosen].filter(x=>+x[0]===mode).pop())};l.append(c,name);$('items').append(l)});
+ show([...chosen].filter(k=>+k[0]===m).pop())
+}
+$('s').onclick=()=>draw(0);$('a').onclick=()=>draw(1);
+function move(d){let keys=[...chosen],k=keys[(keys.indexOf(active)+d+keys.length)%keys.length];if(+k[0]!==mode)draw(+k[0]);show(k)}
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+$('reset').onclick=()=>{chosen.clear();draw(mode)};
+$('copy').onclick=async()=>{let text=[...chosen].map(k=>(+k[0]?'Alternative: ':'Safeguard: ')+get(k).join('\n')).join('\n\n');try{await navigator.clipboard.writeText(text);$('status').textContent='Copied to clipboard'}catch{$('manual').hidden=false;$('manual').value=text;$('manual').select();$('status').textContent='Copy the selected text below.'}};
+draw(0)
+</script></body></html>
