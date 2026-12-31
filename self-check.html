@@ -84,22 +84,31 @@ dialog::backdrop{background:#123B5077}
 #tabs button{margin:0}
 #chosen button:first-child{font-style:italic}
 @media(max-width:680px){#tabs{display:grid;grid-template-columns:1fr 1fr}#tabs button:last-child:nth-child(odd){grid-column:1/-1}}
+[hidden]{display:none!important}
+main{max-width:1050px;padding:6px 8px 18px}header{border:0;padding:0}header p{margin:4px 0}header details{display:inline-block;margin-right:16px}header details[open]{display:block}
+#intro{display:inline}#cards .section{margin:13px 0 0;background:#e5f1ef;padding:7px 10px;border-radius:0}#cards h2{font-size:18px;margin:0;color:#174d55}
+#cards article{border:0;border-bottom:1px solid #d5e2e5;padding:0;margin:0;border-radius:0}
+.entry{width:100%;display:flex;align-items:center;gap:10px;text-align:left;font-weight:500;background:white;color:#123b50;padding:6px 10px;border:0;border-radius:0;margin:0;min-height:43px}
+.entry:hover,.entry:focus-visible{background:#f1f7fa;color:#123b50}
+.entry img{width:30px;height:30px;object-fit:contain}.entry span{flex:1}.entry b{font-size:14px;color:#23636a}.entry b:empty{display:none}.entry i{font:24px/1 sans-serif}
+#detail article{margin:10px 0;padding:0;border:none}#detail summary{pointer-events:none}#detail summary:after,#detail summary:before{display:none}#detail summary em{font:600 22px/1.3 system-ui;color:#123b50}#detail .obj{margin:8px 0;padding:10px 0 0}#detail .ratings{margin:6px 0;gap:8px}#detail .ratings label{padding:0;border:0;margin:0;font-size:14px;color:#1d5662}#detail select{width:100%;margin:3px 0;padding:6px;font-size:15px}#detail textarea{min-height:60px;height:65px}#detail .inside{margin:0}#detail .actions{margin:8px 0}#detail .row{flex-wrap:wrap}
+@media(max-width:600px){.entry{font-size:15px;padding:6px;gap:6px}.entry img{width:23px;height:23px}.entry b{font-size:12px}.entry span{min-width:0}#cards small{display:none}#detail .row button{font-size:14px;padding:6px}}
 </style><main>
-<header>
-<details id="importList"><summary style="cursor:pointer;color:#1d5662;padding:10px 0">Enter a shortlist code</summary><p>If your shortlist is missing, paste the code from page 01.07. You can also explore all 15 electives without a code.</p><label for="routeCode">Shortlist code</label> <input type="text" id="routeCode" maxlength="90" style="max-width:100%;font:inherit;padding:6px"> <button id="applyCode">Use my shortlist</button><p id="codeError" role="alert"></p></details><div id="intro"><p>Start with any of the 15 electives below. Open a card to compare its learning objectives with what you can already demonstrate and what you’d like to learn.</p></div>
-<p>Use <strong>Consider</strong> for as many electives as you like. Use <strong>Set aside</strong> for those you want to leave for now. When you’re ready, use <strong>Choose</strong> to select six for your provisional learning plan. You can change your mind at any time.</p><p><small>This self-check is private and ungraded. Ratings and notes are optional. Save a summary before leaving or refreshing this page.</small></p>
+<header><p>If you used the route-finder on page 1.7, you’ll find your shortlist code in your results. You can also explore all 15 electives without a code.</p>
+<details id="importList"><summary style="cursor:pointer;color:#1d5662;padding:10px 0">Enter a shortlist code</summary><p>If your shortlist hasn’t appeared automatically, paste your code below.</p><label for="routeCode">Shortlist code</label> <input type="text" id="routeCode" maxlength="90" style="max-width:100%;font:inherit;padding:6px"> <button id="applyCode">Use my shortlist</button><p id="codeError" role="alert"></p></details><div id="intro"><p>Start with any of the 15 electives below. Select an elective to compare its learning objectives with what you can already demonstrate and what you’d like to learn.</p></div>
+<p><small>This self-check is private and ungraded. Ratings and notes are optional. Save a summary before leaving or refreshing this page.</small></p>
 <details><summary>How to use this self-check</summary><div class="note"><p>You can choose any combination of six electives from the four clusters alongside <em>Understanding AI literacy</em>, <em>Applied ethics for AI users</em> and <em>Capstone</em>.</p>
 <p>Consider what you can already demonstrate and what matters in your field. What example could you give? Rate only the objectives that interest you. Your ratings and notes are optional. There’s no score.</p>
 <p>To replace a choice, move it to Consider or Set aside, then choose another. Select All electives to see every topic again. You can save a draft at any point.</p><p>Use your summary to draft your 300–500 word learning plan. Nothing is submitted to Canvas.</p></div></details></header>
 <div id="status" class="counter"><span role="status" aria-atomic="true" id="total"></span><button id="review">Review my route</button></div>
 <progress id="progress" max="6" value="0" aria-label="Electives selected"></progress>
-<section><nav class="tabs" aria-label="Filter by decision" id="tabs"></nav>
+<section id="directory"><nav class="tabs" aria-label="Filter by decision" id="tabs"></nav>
 <div class="tools"><input type="search" id="query" aria-label="Search electives and objectives" placeholder="Search topics or objectives"><select id="cluster" aria-label="Filter by cluster"><option value="">All four clusters</option></select></div>
 <div class="tiny row"><span id="count" role="status"></span><button id="clear" hidden>Show all electives</button></div>
 <div id="cards"></div></section>
 
-<aside class="note"><h2>My provisional route</h2><div class="pad"><ul id="chosen"></ul><p id="remaining"></p><button id="download">Save summary (.txt)</button><p>Save a copy before refreshing or leaving this page.</p></div></aside>
-<footer class="row"><span class="tiny">ETEC 565L · Learning objectives self-check</span><button id="reset">Start again</button></footer></main>
+<section id="detail" hidden><div class="row"><button id="back">‹ All results</button><small id="position"></small></div><div id="panel"></div><div class="row"><button id="prev">‹ Previous elective</button><button id="next">Next elective ›</button></div></section><aside hidden class="note"><h2>My provisional route</h2><div class="pad"><ul id="chosen"></ul><p id="remaining"></p><button id="download">Save summary (.txt)</button><p>Save a copy before refreshing or leaving this page.</p></div></aside>
+<footer class="row"><button id="draft">Save summary (.txt)</button><button id="reset">Start again</button></footer></main>
 <dialog id="modal" aria-labelledby="title"><div class="row"><h2 id="title">My provisional route</h2><button id="close">Close</button></div><pre id="paper"></pre><div class="row"><button id="save" class="primary">Save summary (.txt)</button><button id="print">Print or save PDF</button></div></dialog>
 <dialog id="ask"><h2 id="question"></h2><p id="why"></p><br><div class="row"><button id="cancel">Go back</button><button id="ok" class="primary">Clear everything</button></div></dialog><div id="report"></div>
 <script>
@@ -124,12 +133,32 @@ choices.forEach((s,j)=>{let b=document.createElement('button');b.onclick=()=>cha
 m.goals.forEach((o,j)=>{let box=document.createElement('div');box.className='obj';box.setAttribute('role','group');box.setAttribute('aria-label',o.text);box.innerHTML='<div>'+o.text+'</div><div class="ratings">'+select('Current capability',ability)+select('Relevance to me',relevance)+'</div>';box.querySelectorAll('select').forEach((s,k)=>s.onchange=()=>{o[k?'r':'a']=s.value;progress(m)});card.querySelector('.objectives').append(box)});
 card.querySelector('textarea').oninput=e=>m.note=e.target.value;progress(m)
 })});
+let active=null,sequence=[];
+model.forEach(m=>{
+ const row=m.row=document.createElement('article'),b=document.createElement('button');
+ b.className='entry';b.innerHTML='<img alt="" src="'+icons[m.i]+'"><span>'+m.title+'</span><b></b><i aria-hidden="true">›</i>';
+ row.append(b);m.card.replaceWith(row);b.onclick=()=>{sequence=model.filter(x=>!x.row.hidden);show(m)};
+ let d=m.card.firstChild;d.open=true;d.firstChild.tabIndex=-1;d.firstChild.onclick=e=>e.preventDefault();
+});
+function show(m){
+ active=m;el('directory').hidden=document.querySelector('header').hidden=true;el('detail').hidden=false;
+ el('panel').replaceChildren(m.card);let k=sequence.indexOf(m);
+ el('position').textContent=(k+1)+' of '+sequence.length+' · '+clusters[m.group];
+ el('prev').disabled=!k;el('next').textContent=k===sequence.length-1?'Return to directory':'Next elective ›';
+ el('back').focus();window.scrollTo(0,0)
+}
+function back(){let m=active;active=null;el('directory').hidden=document.querySelector('header').hidden=false;el('detail').hidden=true;
+ (m.row.hidden?el('query'):m.row.firstChild).focus()}
+el('back').textContent='‹ Elective directory';el('back').onclick=back;
+el('prev').onclick=()=>show(sequence[sequence.indexOf(active)-1]);
+el('next').onclick=()=>{let m=sequence[sequence.indexOf(active)+1];if(m)show(m);else back()};
+el('draft').onclick=save;
 function progress(m){let n=m.goals.filter(o=>o.a||o.r).length;m.card.querySelector('small').textContent=m.goals.length+' learning objectives'+(n?' · '+n+' reviewed':'')}
 function resetFilters(){filter=-1;el('cluster').value=el('query').value='';update()}
 function update(){
 let q=el('query').value.toLowerCase().trim(),c=el('cluster').value,n=0,selected=pick();
 [...el('tabs').children].forEach((b,i)=>{const on=filter===(b.id==='original'?3:i-1);b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)});
-model.forEach(m=>{let show=(filter===3?original.has(m.i):filter<0||filter===m.state)&&(c===''||+c===m.group)&&[m.title,m.desc,...m.goals.map(o=>o.text)].join(' ').toLowerCase().includes(q);m.card.hidden=!show;if(show)n++;
+model.forEach(m=>{let show=(filter===3?original.has(m.i):filter<0||filter===m.state)&&(c===''||+c===m.group)&&[m.title,m.desc,...m.goals.map(o=>o.text)].join(' ').toLowerCase().includes(q);m.row.hidden=!show;m.row.querySelector('b').textContent=['✓ Chosen','Considering','Set aside'][m.state]||'';if(show)n++;
 m.card.classList.toggle('chosen',m.state===0);[...m.card.lastChild.children].forEach((b,j)=>{let on=m.state===j;b.className=on?'on':'';b.setAttribute('aria-pressed',on);b.textContent=on?'✓ '+states[j]:choices[j];b.title=on?'Click again to clear this choice':choices[j]})});
 [...el('cards').children].forEach(s=>{let k=s.querySelectorAll('article:not([hidden])').length;s.hidden=!k;s.querySelector('small').textContent=k+' elective'+(k===1?'':'s')});
 el('count').textContent=n?n+' of 15 electives':'No electives match this view. Try another filter.';el('clear').hidden=!q&&c===''&&filter<0;
@@ -140,9 +169,9 @@ function save(){let a=document.createElement('a');a.href=URL.createObjectURL(new
 el('review').onclick=()=>{el('title').textContent=pick().length===6?'My provisional route':'My draft · '+pick().length+' of 6 chosen';el('paper').textContent=summary();el('modal').showModal()};el('close').onclick=()=>el('modal').close();el('download').onclick=el('save').onclick=save;
 el('print').onclick=()=>{el('modal').close();window.print()};onbeforeprint=()=>el('report').textContent=summary();
 el('query').oninput=el('cluster').onchange=update;el('clear').onclick=resetFilters;
-el('reset').onclick=()=>{el('question').textContent='Clear this self-check?';el('why').textContent='This removes all selections, ratings and notes from this tab.';el('ok').hidden=false;el('ask').showModal()};el('cancel').onclick=()=>el('ask').close();el('ok').onclick=()=>{el('ask').close();model.forEach(m=>{m.state=-1;m.note='';m.card.firstChild.open=false;m.card.querySelectorAll('textarea,select').forEach(x=>x.value='');m.goals.forEach(o=>o.a=o.r='');progress(m)});el('intro').innerHTML=initialIntro;original.clear();el('routeCode').value='';el('codeError').textContent='';try{sessionStorage.removeItem('etec565l.shortlist.v1')}catch{}if(el('original'))el('original').remove();
+el('reset').onclick=()=>{el('question').textContent='Clear this self-check?';el('why').textContent='This removes all selections, ratings and notes from this tab.';el('ok').hidden=false;el('ask').showModal()};el('cancel').onclick=()=>el('ask').close();el('ok').onclick=()=>{el('ask').close();model.forEach(m=>{m.state=-1;m.note='';m.card.firstChild.open=true;m.card.querySelectorAll('textarea,select').forEach(x=>x.value='');m.goals.forEach(o=>o.a=o.r='');progress(m)});el('intro').innerHTML=initialIntro;original.clear();el('routeCode').value='';el('codeError').textContent='';try{sessionStorage.removeItem('etec565l.shortlist.v1')}catch{}if(el('original'))el('original').remove();
 try{history.replaceState(null,'',location.pathname+location.search)}catch{location.hash=''}
-resetFilters()};
+resetFilters();if(active)back()};
 
 function loadList(fragment){
 if(/^(shortlist|browse|route)=/.test(fragment)){
@@ -157,12 +186,12 @@ if(/^(shortlist|browse|route)=/.test(fragment)){
     const b=document.createElement('button');b.id='original';b.textContent='My shortlist ('+ids.length+')';
     b.onclick=()=>{filter=3;el('query').value=el('cluster').value='';update()};el('tabs').append(b);
     filter=mode==='browse'?-1:3;
-    el('intro').innerHTML='<p><strong>You brought '+ids.length+(ids.length===1?' elective':' electives')+' from the Route Finder.</strong> '+(ids.length===1?'It starts':'They start')+' as <strong>Considering</strong>. Open a card to compare the learning objectives with what you can already demonstrate and what you’d like to learn.</p><p><strong>My shortlist</strong> shows the original group as you make decisions. Select <strong>All electives</strong> to explore all 15.</p>';
+    el('intro').innerHTML='<p><strong>You brought '+ids.length+(ids.length===1?' elective':' electives')+' from the Route Finder.</strong> '+(ids.length===1?'It starts':'They start')+' as <strong>Considering</strong>. Select an elective to compare the learning objectives with what you can already demonstrate and what you’d like to learn.</p><p><strong>My shortlist</strong> shows the original group as you make decisions. Select <strong>All electives</strong> to explore all 15.</p>';
     update();return true;
   }
 }
 el('importList').open=true;
-el('codeError').textContent='Check the code against the one on page 01.07. You can also browse all 15 electives below.';
+el('codeError').textContent='Check the code against the one on page 1.7. You can also browse all 15 electives below.';
 return false;
 }
 el('applyCode').onclick=()=>{const code=el('routeCode').value.replace(/\s/g,'');if(loadList('shortlist='+code)){try{sessionStorage.setItem('etec565l.shortlist.v1',code)}catch{}el('original').focus()}};
@@ -172,3 +201,4 @@ if(location.hash.length>1)loadList(location.hash.slice(1));
 else if(savedList)loadList('shortlist='+savedList);
 update()
 </script></html>
+
