@@ -1,0 +1,50 @@
+<!doctype html><html lang="en-CA"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>5.5 AI footprint calculator</title>
+<style>
+*{box-sizing:border-box}body{font:17px/1.5 Arial,sans-serif;color:#17252b;background:white;margin:0 auto;padding:6px;max-width:1080px}h1,h2,summary,a{color:#155665}h1{font-size:clamp(25px,4vw,33px);margin:0;color:#123b50;line-height:1.2}h2{font-size:20px;margin:0 0 12px}p{margin:10px 0 18px}nav,.line{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}button,select{font:inherit;font-size:16px;color:#144f5b;background:white;border:1px solid #799ba0;border-radius:6px;padding:9px 12px;cursor:pointer}nav button{flex:1 1 auto}button:hover{background:#e3f2ee}button[aria-pressed=true],#save{color:white;background:#145966}button:disabled{opacity:.65;cursor:default}main{display:grid;grid-template-columns:38% 1fr;gap:4%;margin:20px 0}section{background:#edf5f4;padding:20px;border-radius:8px}label,summary,b{font-weight:bold}output{color:#135461;font-weight:bold}input,select{width:100%;margin:9px 0 16px;accent-color:#126864}input{height:23px}select{margin-bottom:4px}small{display:block;color:#405c66;font-size:15px}article{padding-top:12px;font-variant-numeric:tabular-nums}.metric{margin:0 0 20px}.row{display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:9px;font-size:15px;margin:7px 0}.track{background:#eff2f4;border-radius:4px;overflow:hidden}i{display:block;height:13px;background:#698093}.row:last-child i{background:#097770}#carbon .row:last-child i{background:#71629b}aside{padding:14px 16px;background:#edeaf6;border-left:4px solid #625784}details{padding:14px 0;border-top:1px solid #bed1d2}summary{cursor:pointer}table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:8px;border-bottom:1px solid #cedcdf}th{background:#e7f1f1}div.scroll{overflow:auto;margin:12px 0} :focus-visible{outline:3px solid #974210;outline-offset:3px}@media(max-width:700px){main{display:block}article{margin-top:10px}nav button{flex:1 1 46%}section{padding:14px}.row{grid-template-columns:63px 1fr auto}}
+</style>
+
+<p>A university uses an existing AI model to sort anonymous student feedback into categories for staff to review. One batch takes two hours to process in France. How much difference would a faster workflow, a different location or more frequent use make?</p>
+<nav aria-label="Load a comparison"><button>A · Original run</button><button>B · Half the time</button><button>C · Different location</button><button>D · 20 batches</button></nav>
+<main><section><h2>Change the workflow</h2>
+<div class="line"><label for="hours">Time per batch</label><output id="time" for="hours"></output></div>
+<input type="range" id="hours" min=".5" max="4" step=".5" value="2">
+<div class="line"><label for="count">Number of batches</label><output id="num" for="count"></output></div>
+<input type="range" id="count" min="1" max="40" value="1">
+<label for="place">Server location</label><select id="place"><option>France</option><option>Germany</option></select>
+<small id="grid"></small></section>
+<article aria-live="polite" aria-atomic="true"><div id="energy" class="metric"></div><div id="carbon" class="metric"></div><small id="total"></small></article></main>
+<aside><b>What if the faster workflow catches on?</b> The university could now process feedback after every workshop instead of once a term. At one hour per batch, how many batches could it run before it exceeded the original electricity use?</aside>
+<p class="line"><button id="save">Save this comparison</button><small>Saved runs stay on this page until you reload it.</small></p>
+<div id="log" hidden><div class="scroll"><table><thead><tr><th>Location</th><th>Hours per batch</th><th>Batches</th><th>kWh</th><th>g CO₂e</th><th>Run</th></tr></thead><tbody id="rows"></tbody></table></div><p><button id="download">Download results (CSV)</button> <button id="clear">Clear saved runs</button></p></div>
+<details><summary>How are these estimates calculated?</summary>
+<p>This simplified version of the <a href="https://doi.org/10.1002/advs.202100707" target="_blank" rel="noopener">Green Algorithms method (Lannelongue et al., 2021)</a> uses the rounded figures in the course’s worked example. The processor and memory together draw an assumed 0.10 kW. For every 1 kWh they use, cooling and other facility services use another 0.5 kWh. This gives a power usage effectiveness (PUE) of 1.5.</p>
+<p>Carbon intensity is the estimated emissions per unit of electricity. The exercise uses fixed examples of 50 g CO₂e/kWh for France and 367 for Germany. Actual electricity supplies vary over time and by region.</p>
+<h2>Calculation for your settings</h2><div id="math"></div>
+<p>Each chart scales independently to fit the larger of the two values. CO₂e means carbon dioxide equivalent.</p></details>
+<details><summary>What falls outside this estimate?</summary><p>The model assumes identical batches, constant power and equally useful results. It covers electricity for classification and facility overhead. It excludes training, water consumption, equipment manufacture and disposal, and staff review. A commercial chatbot may use different hardware, models and processing time. These figures cannot establish the footprint of a single prompt.</p></details>
+<script>
+const el=id=>document.getElementById(id), presets=[[2,1,'France'],[1,1,'France'],[2,1,'Germany'],[2,20,'France']],buttons=[...document.querySelectorAll('nav button')],saved=[];
+function calc(h,n,p){const factor=p==='France'?50:367,k=h*n*.15;return [k,k*factor,factor]}
+const fmt=x=>Number(x.toFixed(3)).toString(), read=()=>[+el('hours').value,+el('count').value,el('place').value];
+function load([h,n,p]){el('hours').value=h;el('count').value=n;el('place').value=p;draw()}
+function chart(id,title,unit,base,x){
+const row=(name,v)=>'<div class="row">'+name+'<div class="track"><i style="width:'+100*v/Math.max(x,base)+'%"></i></div><b>'+fmt(v)+' '+unit+'</b></div>';
+el(id).innerHTML='<div class="line"><h2>'+title+'</h2><small>'+(x===base?'Same as original':fmt(x/base)+' × original')+'</small></div>'+row('Original',base)+row('Current',x)}
+function draw(){
+const [h,n,p]=read(),[k,g,f]=calc(h,n,p);
+buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(presets[i])===String(read())));
+el('time').textContent=h+(h===1?' hour':' hours');el('num').textContent=n;
+el('grid').textContent='Assumed carbon intensity: '+f+' g CO₂e/kWh';
+chart('energy','Electricity use','kWh',.3,k);chart('carbon','Estimated emissions','g CO₂e',15,g);
+el('total').textContent='Total runtime: '+h*n+(h*n===1?' hour':' hours')+' · '+fmt(k/n)+' kWh per batch · '+fmt(g/n)+' g CO₂e per batch';
+el('math').innerHTML='Electricity: 0.10 kW × 1.5 × '+h+' h × '+n+' = '+fmt(k)+' kWh<br>Emissions: '+fmt(k)+' kWh × '+f+' g CO₂e/kWh = '+fmt(g)+' g CO₂e';
+const exists=saved.some(a=>String(a)===String(read()));el('save').disabled=exists;el('save').textContent=exists?'Comparison saved':'Save this comparison'}
+buttons.forEach((b,i)=>b.onclick=()=>load(presets[i]));
+for(const id of ['hours','count','place'])el(id).oninput=draw;
+function values([h,n,p]){return [p,h,n,...calc(h,n,p).slice(0,2).map(fmt)]}
+function render(){el('log').hidden=!saved.length;el('rows').innerHTML=saved.map((a,i)=>'<tr><td>'+values(a).join('</td><td>')+'</td><td><button onclick="load(saved['+i+'])">Restore</button></td></tr>').join('');draw()}
+el('save').onclick=()=>{saved.push(read());render()};
+el('clear').onclick=()=>{saved.length=0;render()};
+el('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([['Location,Hours per batch,Batches,kWh,g CO2e',...saved.map(values)].join('\r\n')],{type:'text/csv'}));a.download='AI-footprint.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+draw()
+</script></html>
