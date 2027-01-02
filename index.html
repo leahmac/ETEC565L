@@ -49,11 +49,22 @@ em{font-style:italic}
 .note .outcome{font-size:1.1em}
 .note p:last-child{margin-bottom:0}
 #status.counter a{color:white;margin-left:.6em;text-underline-offset:3px}
-.pick{padding:14px;margin:12px 0}
-.pick strong{display:flex;align-items:baseline;gap:7px}
+article:has(.pick){padding:10px 14px;margin:8px 0}
+article:has(.pick) :is(h2,h3,p){margin:6px 0}
+article:has(.pick) h3{font-size:1.04rem;margin-top:12px}
+.pick{position:relative;border-top:1px solid #bdcfd1;padding:0;margin:0}
+.pick label{display:flex;gap:5px;align-items:center;min-height:40px;width:calc(100% - 114px);padding:4px 7px;margin:0;border:0;line-height:1.25;color:#123b50;font-weight:600}
 .pick input{flex:none}
-.pick .outcome{margin:5px 0}
-.pick .why{display:block}
+.pick label:has(:checked){background:#edf7f5;box-shadow:inset 3px 0 #1d5662}
+.pick summary{position:absolute;right:0;top:0;width:108px;padding:7px 2px;cursor:pointer;color:#1d5662;text-decoration:underline;text-underline-offset:3px}
+.pick summary:focus-visible{outline:3px solid #1d5662;outline-offset:1px}
+.pick details p{padding:8px 12px;background:#edf3f4;border-radius:5px}
+#transfer.note{padding:4px 12px;margin-top:10px}
+#backup:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
+#backup label{padding:0;border:0;margin:0}
+#backup #manual{flex:1 1 210px;min-width:0}
+#backup p:empty{display:none}
+@media(max-width:540px){.pick label{width:100%}.pick summary{position:static;width:auto;margin-left:26px}.pick details{padding-bottom:4px}}
 #transfer{scroll-margin-top:1rem}
 #manual{width:100%;height:44px;font:inherit}
 html,body{width:100%;max-width:100%;overflow-wrap:anywhere}main,fieldset,legend,label,article,select,button{min-width:0;max-inline-size:100%}fieldset,legend{width:100%}main{width:100%;max-width:780px}button{white-space:normal}@media(max-width:540px){button{margin-inline:0}article{padding:12px}label{padding:9px}}
@@ -385,15 +396,15 @@ function buildList(){
     const groupIds=ids.filter(i=>outcome(i)===kind);
     if(!groupIds.length)return '';
     return '<h3>'+title+'</h3>'+groupIds.map(i=>
-      '<label class="pick"><strong><input type="checkbox" aria-labelledby="name'+i+'" value="'+i+'" '+(shortlist.has(i)?'checked':'')+'><span id="name'+i+'">'+name(i)+'</span></strong>'+tag(i)+'<span class="why">'+feedback(i)+'</span></label>'
+      '<div class="pick"><label><input type="checkbox" aria-labelledby="name'+i+'" value="'+i+'" '+(shortlist.has(i)?'checked':'')+'><span id="name'+i+'">'+name(i)+'</span></label><details><summary aria-labelledby="feedbackLabel'+i+' name'+i+'" id="feedbackLabel'+i+'">Feedback</summary><p>'+tag(i)+'<br>'+feedback(i)+'</p></details></div>'
     ).join('');
   }
-  view('<h2>Build your shortlist</h2><p>Select any electives you’d like to explore. Your answers offer starting points. You can follow a new interest, build on a strength or explore a topic you found challenging.</p><p>Six to nine electives can be a manageable starting point, but any number is fine. You’ll choose six for your provisional plan after reviewing the learning objectives.</p>'+
+  view('<h2>Build your shortlist</h2><p>Select any electives that interest you. Open Feedback to review each result. Six to nine electives make a useful starting point. You’ll choose six on page 1.8.</p>'+
     '<button class="secondary" id="review">Back to questions</button> <a href="#transfer" id="skip">Skip to next steps</a>'+
     group('explore','Topics you might want to explore further')+
     group('unsure','Topics you might want to get to know')+
     group('identified','Topics you may already know something about')+
-    '<section class="note" id="transfer" tabindex="-1"><h3>Take your shortlist to 01.08</h3><p id="handoff" role="status"></p>'+
+    '<section class="note" id="transfer" tabindex="-1"><h3>Take your shortlist to 1.8</h3><p id="handoff" role="status"></p>'+
     '<div id="backup"><label for="manual">Your shortlist code</label><input id="manual" readonly><button class="secondary" id="copyRoute">Copy shortlist code</button><p id="copyStatus" role="status"></p><p>Keep this code if you plan to switch tabs or devices. It contains only the numbers of your shortlisted electives.</p></div></section>'+
     '<button id="reset" class="secondary">Retake the Route Finder</button>');
   statusLine.classList.add('counter');
@@ -407,7 +418,7 @@ function buildList(){
     get('manual').value=code;
     get('copyStatus').textContent='';
     const saved=saveList(code);
-    get('handoff').textContent=!code?'Select electives above or go to page 01.08 to explore all 15.':saved?'Your shortlist is ready. Go to page 01.08 in this tab to review the learning objectives and choose six electives. If your shortlist does not appear, enter the code below on that page.':'Copy the code below, then go to page 01.08 and select “Enter a shortlist code”.';
+    get('handoff').textContent=!code?'Select electives above or go to page 1.8 to explore all 15.':saved?'Your shortlist is ready. Go to page 1.8 in this tab to review the learning objectives and choose six electives. If your shortlist does not appear, enter the code below on that page.':'Copy the code below, then go to page 1.8 and select “Enter a shortlist code”.';
   }
   panel.querySelectorAll('.pick input').forEach(box=>box.onchange=()=>{
     if(box.checked)shortlist.add(+box.value);else shortlist.delete(+box.value);
