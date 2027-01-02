@@ -440,13 +440,12 @@ function buildList(){
     field.focus({preventScroll:true});
     field.select();
     field.setSelectionRange(0,code.length);
-    let copied=false;
-    // Use the selected text during the click, even in embedded browsers.
-    try{copied=document.execCommand('copy')}catch{}
-    if(!copied){
-      try{await navigator.clipboard.writeText(code);copied=true}catch{}
-    }
-    if(field.value===code)status.textContent=copied?'Code copied.':'Code selected. Copy it manually.';
+    // Try both paths during the user gesture. Some embedded browsers silently ignore one.
+    let attempt;
+    try{attempt=navigator.clipboard?.writeText?.(code)?.catch(()=>{})}catch{}
+    try{document.execCommand('copy')}catch{}
+    await attempt;
+    if(field.value===code)status.textContent='Code selected. Try pasting it on page 1.8.';
   };
   get('review').onclick=()=>{view('<h2>Review your questions</h2><button class="return">Return to my shortlist</button>'+ids.map(i=>recap(i,true)).join('')+'<button class="return">Return to my shortlist</button>');panel.querySelectorAll('.return').forEach(b=>b.onclick=buildList)};
   get('reset').onclick=()=>{if(confirm('Clear your answers and shortlist and start again?')){answers.length=0;shortlist.clear();saveList("");question(0)}};
