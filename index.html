@@ -405,7 +405,7 @@ function buildList(){
     group('unsure','Topics you might want to get to know')+
     group('identified','Topics you may already know something about')+
     '<section class="note" id="transfer" tabindex="-1"><h3>Take your shortlist to 1.8</h3><p id="handoff" role="status"></p>'+
-    '<div id="backup"><label for="manual">Your shortlist code</label><input id="manual" readonly><button class="secondary" id="copyRoute">Copy shortlist code</button><p id="copyStatus" role="status"></p><p>Keep this code if you plan to switch tabs or devices. It contains only the numbers of your shortlisted electives.</p></div></section>'+
+    '<div id="backup"><label for="manual">Your shortlist code</label><input id="manual" readonly aria-describedby="copyHelp"><button class="secondary" id="copyRoute">Copy shortlist code</button><p id="copyStatus" role="status"></p><p id="copyHelp">If the button doesn’t work, select the code and press Ctrl+C (Windows) or ⌘C (Mac). On a touch screen, press and hold the code, then tap Copy.</p></div></section>'+
     '<button id="reset" class="secondary">Retake the Route Finder</button>');
   statusLine.classList.add('counter');
   statusLine.innerHTML='<span id="number"></span> <a id="jump" href="#transfer">Next steps ↓</a>';
@@ -434,8 +434,19 @@ function buildList(){
   }
   get('copyRoute').onclick=async()=>{
     const field=get('manual'),status=get('copyStatus');
-    try{await navigator.clipboard.writeText(field.value);status.textContent='Code copied.'}
-    catch{field.focus();field.select();status.textContent='Copy the selected code.'}
+    const code=field.value;
+    if(!code)return;
+    status.textContent='';
+    field.focus({preventScroll:true});
+    field.select();
+    field.setSelectionRange(0,code.length);
+    let copied=false;
+    // Use the selected text during the click, even in embedded browsers.
+    try{copied=document.execCommand('copy')}catch{}
+    if(!copied){
+      try{await navigator.clipboard.writeText(code);copied=true}catch{}
+    }
+    if(field.value===code)status.textContent=copied?'Code copied.':'Code selected. Copy it manually.';
   };
   get('review').onclick=()=>{view('<h2>Review your questions</h2><button class="return">Return to my shortlist</button>'+ids.map(i=>recap(i,true)).join('')+'<button class="return">Return to my shortlist</button>');panel.querySelectorAll('.return').forEach(b=>b.onclick=buildList)};
   get('reset').onclick=()=>{if(confirm('Clear your answers and shortlist and start again?')){answers.length=0;shortlist.clear();saveList("");question(0)}};
